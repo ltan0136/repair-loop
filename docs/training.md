@@ -1,5 +1,7 @@
 ## Training on verified edits
 
+See the [larger 128-example training and paired evaluation](reproduce-transfer.md) for the repository-disjoint experiment. The original smoke tests are documented below.
+
 The original pilot used the two sources below. A [separate 17-example QuixBugs run](experiments/README.md#student) starts from the original base weights and evaluates all four more-itertools tasks with and without LoRA.
 
 * `python scripts/bootstrap.py cases --out demonstrations.jsonl` derives two supervised examples from the training PRs. Both must turn a failing public case and an independent suite green. Their teacher field begins with `maintainer:`. These records are excluded from the paired agent comparison.

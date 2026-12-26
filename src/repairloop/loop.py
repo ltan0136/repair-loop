@@ -8,6 +8,7 @@ from minisweagent.exceptions import Submitted
 
 from .adaptive import AdaptiveAgent, ContextualAgent, apply_edit
 from .client import EditModel, InferenceError
+from .grounded import GroundedAgent, copies_example
 from .problem import Problem
 from .sandbox import Check, run_check
 
@@ -73,7 +74,7 @@ class PublicEnvironment:
         entry = {}
         self.attempts.append(entry)
         try:
-            if self.policy in ("adaptive", "contextual"):
+            if self.policy in ("adaptive", "contextual", "grounded"):
                 source, entry["operation"] = apply_edit(
                     self.problem, action["raw"], allow_entry=self.entry
                 )
@@ -96,6 +97,11 @@ class PublicEnvironment:
         if check.status == "pass":
             if check.tests != self.baseline.tests:
                 finish("invalid_public_suite")
+            if self.policy == "grounded" and copies_example(self.problem, source):
+                entry["status"] = "shortcut"
+                return {
+                    "output": "Public check passed, but a new comparison or return copies a test literal. Fix the general behavior."
+                }
             self.candidate = source
             finish("candidate")
         if check.status == "timeout":
@@ -112,9 +118,12 @@ class PublicEnvironment:
 def repair(
     problem: Problem, chat, *, policy="recover", budget=3, run=run_check, audit: str | None = None
 ) -> dict:
-    if policy not in ("default", "recover", "adaptive", "contextual") or not 1 <= budget <= 10:
+    if (
+        policy not in ("default", "recover", "adaptive", "contextual", "grounded")
+        or not 1 <= budget <= 10
+    ):
         raise ValueError(
-            "Expected default, recover, adaptive or contextual and a budget of 1 to 10 calls"
+            "Expected default, recover, adaptive, contextual or grounded and a budget of 1 to 10 calls"
         )
     start = time.monotonic()
     model = EditModel(chat)
@@ -132,6 +141,8 @@ def repair(
         "attempts": [],
     }
 
+    if hasattr(chat, "max_tokens"):
+        trace["max_tokens"] = chat.max_tokens
     if audit is not None:
         trace["audit_sha256"] = hashlib.sha256(audit.encode()).hexdigest()
 
@@ -154,6 +165,7 @@ def repair(
         "default": DefaultAgent,
         "adaptive": AdaptiveAgent,
         "contextual": ContextualAgent,
+        "grounded": GroundedAgent,
     }[policy]
     agent = agent_type(
         model,

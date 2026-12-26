@@ -11,11 +11,11 @@ from repairloop.problem import Problem
 from repairloop.sandbox import run_check
 
 
-def recheck(task, policy, record, audit):
+def reconstruct(task, policy, record):
     from repairloop.adaptive import apply_edit
 
     reply = json.dumps(record["edit"])
-    if policy in ("adaptive", "contextual"):
+    if policy in ("adaptive", "contextual", "grounded"):
         edited, operation = apply_edit(task, reply, allow_entry=record["operation"] == "entry")
         if operation != record["operation"]:
             raise ValueError("Edit operation mismatch")
@@ -24,6 +24,11 @@ def recheck(task, policy, record, audit):
     digest = hashlib.sha256(edited.encode()).hexdigest()
     if digest != record["candidate_sha256"]:
         raise ValueError("Reconstructed candidate differs from the one tested")
+    return edited
+
+
+def recheck(task, policy, record, audit):
+    edited = reconstruct(task, policy, record)
     files = {**task.files, task.target: edited}
     for index, checks in enumerate((task.public, task.accept, audit)):
         before, after = run_check(task.files, checks), run_check(files, checks)
@@ -42,11 +47,18 @@ def report(cases, root, audit_dir, include_edits=False):
     tasks = {p.parent.name: Problem.load(p.parent) for p in cases.glob("*/task.json")}
     if len(tasks) != totals["pairs"]:
         raise ValueError("Each supplied case must have one pair")
-    models = {(t["model"], t["seed"], t["budget"]) for t in traces}
+    models = {(t["model"], t["seed"], t["budget"], t.get("max_tokens", 480)) for t in traces}
     if len(models) != 1:
         raise ValueError("One model, seed and budget required")
-    model, seed, budget = models.pop()
-    result = {"model": model, "seed": seed, "budget": budget, "totals": totals, "tasks": {}}
+    model, seed, budget, max_tokens = models.pop()
+    result = {
+        "model": model,
+        "seed": seed,
+        "budget": budget,
+        "max_tokens": max_tokens,
+        "totals": totals,
+        "tasks": {},
+    }
     for name, task in sorted(tasks.items()):
         audit = (audit_dir / f"{name}.py").read_text(encoding="utf-8")
         audit_hash = hashlib.sha256(audit.encode()).hexdigest()

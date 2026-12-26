@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-POLICIES = ("default", "recover", "adaptive", "contextual")
+POLICIES = ("default", "recover", "adaptive", "contextual", "grounded")
 
 
 def read_traces(root: Path) -> list[dict]:
@@ -49,6 +49,8 @@ def compare(traces: list[dict]) -> dict:
         for key in ("case_sha256", "model", "seed", "budget", "split"):
             if a[key] != b[key]:
                 raise ValueError(f"{name}: mismatched {key}")
+        if a.get("max_tokens", 480) != b.get("max_tokens", 480):
+            raise ValueError(f"{name}: mismatched output budget")
         if a.get("audit_sha256") != b.get("audit_sha256"):
             raise ValueError(f"{name}: mismatched audit suites")
         if (

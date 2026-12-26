@@ -1,0 +1,73 @@
+{
+  "kind": "scripted_reference_probe",
+  "tasks": {
+    "is_valid_parenthesization": {
+      "default": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      },
+      "contextual": {
+        "full_excerpt_in_retry": false,
+        "second_action": "invalid",
+        "decision": "exhausted"
+      },
+      "grounded": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      }
+    },
+    "next_palindrome": {
+      "default": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      },
+      "contextual": {
+        "full_excerpt_in_retry": false,
+        "second_action": "invalid",
+        "decision": "exhausted"
+      },
+      "grounded": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      }
+    },
+    "powerset": {
+      "default": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      },
+      "contextual": {
+        "full_excerpt_in_retry": false,
+        "second_action": "invalid",
+        "decision": "exhausted"
+      },
+      "grounded": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      }
+    },
+    "shunting_yard": {
+      "default": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      },
+      "contextual": {
+        "full_excerpt_in_retry": false,
+        "second_action": "invalid",
+        "decision": "exhausted"
+      },
+      "grounded": {
+        "full_excerpt_in_retry": true,
+        "second_action": "pass",
+        "decision": "accepted"
+      }
+    }
+  }
+}

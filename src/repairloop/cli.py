@@ -15,20 +15,36 @@ def run(args):
     os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
     from .loop import repair
 
-    case = Problem.load(args.case)
+    if args.staged:
+        from .job import Job, run_job
+
+        case = Job.load(args.case)
+    else:
+        case = Problem.load(args.case)
     if args.case.resolve() in args.out.resolve().parents:
         raise ValueError("Choose an output folder outside the case")
+    chat = LocalChat(args.model, args.port, args.seed, args.max_tokens, args.timeout)
     args.out.mkdir(parents=True, exist_ok=False, mode=0o700)
-    chat = LocalChat(args.model, args.port, args.seed)
-    audit = args.audit.read_text(encoding="utf-8") if args.audit else None
-    trace = repair(case, chat, policy=args.policy, budget=args.budget, audit=audit)
+    if args.staged:
+        trace = run_job(case, chat, policy=args.policy, budget=args.budget)
+        calls = sum(len(stage["calls"]) for stage in trace["stages"])
+    else:
+        audit = args.audit.read_text(encoding="utf-8") if args.audit else None
+        trace = repair(case, chat, policy=args.policy, budget=args.budget, audit=audit)
+        calls = len(trace["calls"])
     patch = trace.pop("patch", None)
-    (args.out / "trace.json").write_text(json.dumps(trace, indent=2) + "\n", encoding="utf-8")
+    log_name = "job-result.json" if args.staged else "trace.json"
+
+    def emit(name, text):
+        staging = args.out / f".{name}.tmp"
+        staging.write_text(text, encoding="utf-8")
+        staging.replace(args.out / name)
+
+    emit(log_name, json.dumps(trace, indent=2) + "\n")
     if patch is not None:
-        (args.out / "accepted.patch").write_text(patch, encoding="utf-8")
-    print(
-        f"{case.id} {args.policy} {trace['status']} ({len(trace['calls'])} calls, {trace['seconds']}s)"
-    )
+        emit("accepted.patch", patch)
+    elapsed = "" if args.staged else f", {trace['seconds']}s"
+    print(f"{case.id} {args.policy} {trace['status']} ({calls} calls{elapsed})")
     if trace.get("diagnostic"):
         print(trace["diagnostic"], file=sys.stderr)
     if trace["status"] in (
@@ -63,18 +79,30 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="repair-loop")
     commands = parser.add_subparsers(required=True)
     live = commands.add_parser("run", help="Repair a case using a local JSON-schema chat server")
-    live.add_argument("case", type=Path)
-    live.add_argument("--out", type=Path, required=True)
-    live.add_argument(
-        "--policy", choices=["default", "recover", "adaptive", "contextual"], default="recover"
+    live.set_defaults(staged=False)
+    staged = commands.add_parser(
+        "job", help="Localize public failures and verify a multi-stage file repair"
     )
-    live.add_argument("--budget", type=int, choices=range(1, 11), default=3)
+    staged.set_defaults(handler=run, staged=True)
+    for command in (live, staged):
+        command.add_argument("case", type=Path)
+        command.add_argument("--out", type=Path, required=True)
+        command.add_argument(
+            "--policy",
+            choices=["default", "recover", "adaptive", "contextual", "grounded"],
+            default="grounded" if command is staged else "recover",
+        )
+        command.add_argument("--budget", type=int, choices=range(1, 11), default=3)
+        command.add_argument("--model", required=True)
+        command.add_argument("--port", type=int, default=8080)
+        command.add_argument("--max-tokens", type=int, default=480)
+        command.add_argument(
+            "--timeout", type=int, default=120, help="Chat HTTP timeout in seconds"
+        )
+        command.add_argument("--seed", type=int, default=421)
     live.add_argument(
         "--audit", type=Path, help="Additional independent Checks suite required for acceptance"
     )
-    live.add_argument("--model", required=True)
-    live.add_argument("--port", type=int, default=8080)
-    live.add_argument("--seed", type=int, default=421)
     live.set_defaults(handler=run)
     paired = commands.add_parser("compare", help="Summarize a matched default and challenger run")
     paired.add_argument("root", type=Path)

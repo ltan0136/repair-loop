@@ -15,9 +15,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--max-tokens", type=int, default=480)
+    parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--budget", type=int, choices=range(1, 11), default=3)
     parser.add_argument(
-        "--challenger", choices=("recover", "adaptive", "contextual"), default="recover"
+        "--challenger", choices=("recover", "adaptive", "contextual", "grounded"), default="recover"
     )
     parser.add_argument(
         "--audit-dir", type=Path, help="Directory with <case directory>.py audit files"
@@ -49,6 +51,10 @@ def main():
                     str(args.port),
                     "--budget",
                     str(args.budget),
+                    "--max-tokens",
+                    str(args.max_tokens),
+                    "--timeout",
+                    str(args.timeout),
                     *audit,
                 ],
                 check=False,

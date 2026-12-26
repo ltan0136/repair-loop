@@ -1,0 +1,18 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "policy": "default",
+  "candidate_sha256": "ab265dd7a9ef3b81dd4b10c9ff01f112bfd6920d5e7216e50bcef601dd01da14",
+  "tests": {
+    "test_empty": {
+      "buggy": "fail",
+      "fixed": "pass",
+      "candidate": "fail"
+    },
+    "test_empty_ff": {
+      "buggy": "fail",
+      "fixed": "pass",
+      "candidate": "pass"
+    }
+  },
+  "accepted": false
+}

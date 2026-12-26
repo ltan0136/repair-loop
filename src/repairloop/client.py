@@ -26,6 +26,12 @@ class LocalChat:
     model: str
     port: int = 8080
     seed: int = 421
+    max_tokens: int = 480
+    timeout: int = 120
+
+    def __post_init__(self):
+        if not 1 <= self.port <= 65535 or self.timeout <= 0 or self.max_tokens <= 0:
+            raise ValueError("Expected a valid loopback port and positive timeout and token cap")
 
     def __call__(self, messages: list[dict], *, entry: bool = False) -> dict:
         body = json.dumps(
@@ -34,7 +40,7 @@ class LocalChat:
                 "messages": messages,
                 "temperature": 0,
                 "seed": self.seed,
-                "max_tokens": 480,
+                "max_tokens": self.max_tokens,
                 "response_format": {
                     "type": "json_schema",
                     "json_schema": {
@@ -45,7 +51,7 @@ class LocalChat:
                 },
             }
         )
-        client = http.client.HTTPConnection("127.0.0.1", self.port, timeout=120)
+        client = http.client.HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
         try:
             client.request(
                 "POST",
