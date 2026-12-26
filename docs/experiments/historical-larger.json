@@ -1,0 +1,519 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "seed": 421,
+  "budget": 2,
+  "max_tokens": 128,
+  "totals": {
+    "pairs": 20,
+    "grounded_only": [
+      "bugsinpy-scrapy-18",
+      "bugsinpy-youtube-dl-17"
+    ],
+    "default_only": [],
+    "default": {
+      "accepted": 6,
+      "calls": 32,
+      "public_candidates_executed": 16,
+      "input_tokens": 15009,
+      "output_tokens": 2004,
+      "elapsed_seconds": 683.585,
+      "audited": 6
+    },
+    "grounded": {
+      "accepted": 8,
+      "calls": 31,
+      "public_candidates_executed": 14,
+      "input_tokens": 13271,
+      "output_tokens": 1967,
+      "elapsed_seconds": 669.574,
+      "audited": 8
+    }
+  },
+  "tasks": {
+    "black-17": {
+      "case_sha256": "bfb083ec9256fad23db4a84db2b0f0a8ef7a07e08f4a49574e495c6c498b1f54",
+      "audit_sha256": "258e434e5bd7044929952b5bc9afcd97500a48876dbbaa8cec1a447925832938",
+      "same_first_reply": true,
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 442,
+        "output_tokens": 69,
+        "operation": "literal",
+        "candidate_sha256": "d1202d90e8a63289a261d6da368e8bbffccf3e46a169b5db3cd5f547bef1854e",
+        "audit": "passed"
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 442,
+        "output_tokens": 69,
+        "operation": "literal",
+        "candidate_sha256": "d1202d90e8a63289a261d6da368e8bbffccf3e46a169b5db3cd5f547bef1854e",
+        "audit": "passed"
+      }
+    },
+    "cookiecutter-03": {
+      "case_sha256": "f6565572bcbc489e787a497c004d402f19f00ccfd1372899a9a84f573b070df9",
+      "audit_sha256": "9da9924835078afedaedf14166c8c53fcfd88b3d3a10329e102d724bd2f63a55",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 1247,
+        "output_tokens": 96
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 1121,
+        "output_tokens": 95
+      }
+    },
+    "luigi-24": {
+      "case_sha256": "7485a8c618c7c798d7fda9007177b73e5f051e699d3d07c47b19588cd456355e",
+      "audit_sha256": "66072e1656358004d5989a8624b4a8debb335432fd1d917461a61d013cafe828",
+      "same_first_reply": true,
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 399,
+        "output_tokens": 49,
+        "operation": "literal",
+        "candidate_sha256": "bc8d10af40ea75540fc831e666815a9237a4c913918ff7b767e392e6e7012999",
+        "audit": "passed"
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 399,
+        "output_tokens": 49,
+        "operation": "literal",
+        "candidate_sha256": "bc8d10af40ea75540fc831e666815a9237a4c913918ff7b767e392e6e7012999",
+        "audit": "passed"
+      }
+    },
+    "scrapy-02": {
+      "case_sha256": "b7fe5de6360e98c99b31d71dae74517242e4b4bc18bd6edeea817723ecb4d82f",
+      "audit_sha256": "f50ceb19f803dbaf38cca6a6f1ddcc450ff50bac7f0d6a23f8a8e8b71d85737b",
+      "same_first_reply": true,
+      "default": {
+        "status": "rejected",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 335,
+        "output_tokens": 35
+      },
+      "grounded": {
+        "status": "rejected",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 335,
+        "output_tokens": 35
+      }
+    },
+    "scrapy-17": {
+      "case_sha256": "fafc7a9eda34fe8e3f7823c98d1d5ae5055542335c35c9cbe0185316f391e94c",
+      "audit_sha256": "58506b1cae8b6160e95d8b5d1018e73645045eb8c15968be0bdf90d745114ac3",
+      "same_first_reply": true,
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 408,
+        "output_tokens": 76,
+        "operation": "literal",
+        "candidate_sha256": "157552064810458fc9c94bc86c514931c502bc4f04bf32d518ad5d973755f20d",
+        "audit": "passed"
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 408,
+        "output_tokens": 76,
+        "operation": "literal",
+        "candidate_sha256": "157552064810458fc9c94bc86c514931c502bc4f04bf32d518ad5d973755f20d",
+        "audit": "passed"
+      }
+    },
+    "scrapy-18": {
+      "case_sha256": "56913109ae49c61278e69193870696fa637654543ababde99bf3e3fca9b60838",
+      "audit_sha256": "5696ac77b29ee1d0b7fbbda9c2b6522921caf116b62f764f47e1d57fc18068f4",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 996,
+        "output_tokens": 98
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "invalid",
+          "pass"
+        ],
+        "input_tokens": 837,
+        "output_tokens": 101,
+        "operation": "literal",
+        "candidate_sha256": "6abf10511948057acaa6c2a3a46cbc632b1363f870995722f4f237a980355cd2",
+        "audit": "passed"
+      }
+    },
+    "scrapy-29": {
+      "case_sha256": "8f8a15873b7416941b9c90439d825592af95ea55a0095ea16498e9a50b3b3976",
+      "audit_sha256": "b76048da64dc94f88a7ff8979e5e47d0f523753f42ebb5aaf9df514c60b3944d",
+      "same_first_reply": true,
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 537,
+        "output_tokens": 64,
+        "operation": "literal",
+        "candidate_sha256": "19c388d0c3597d82f8edfe553e0e66d46ad3f550878d48bfcf07564d3a6ba19b",
+        "audit": "passed"
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 537,
+        "output_tokens": 64,
+        "operation": "literal",
+        "candidate_sha256": "19c388d0c3597d82f8edfe553e0e66d46ad3f550878d48bfcf07564d3a6ba19b",
+        "audit": "passed"
+      }
+    },
+    "thefuck-01": {
+      "case_sha256": "8f187642305c4636624a988d6497108c624ad004d04d8057619f70fb73bab48a",
+      "audit_sha256": "827ec0d03d1725b9ae275b68ac9874ea3f8db0a2bb2ee844f19a9d4c41316eef",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 891,
+        "output_tokens": 188
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 771,
+        "output_tokens": 173
+      }
+    },
+    "thefuck-13": {
+      "case_sha256": "dda640e3d1b1279ef8c76ebaf55d0927a582718c1caec1b2ee741a79bd67d866",
+      "audit_sha256": "8d3c265fb23c9033d0cf75ff0ce6e1342b9fa86265fef048ebc1de7e81bebdee",
+      "same_first_reply": false,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 777,
+        "output_tokens": 135
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 668,
+        "output_tokens": 110
+      }
+    },
+    "thefuck-15": {
+      "case_sha256": "24f7de4dbc7ea96e780523df4aaccf49970de67d0368bb2d9c6f63c5c362e64d",
+      "audit_sha256": "2744f4b630914438e0f28f00902286f4ad29ae78ae65ce53d51cf3ce07d35439",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 754,
+        "output_tokens": 90
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 662,
+        "output_tokens": 88
+      }
+    },
+    "tornado-09": {
+      "case_sha256": "b251a6a290b8be8fa8f4a59b2bab4e1a6eac62735b89b03c223d81f67e3b4e06",
+      "audit_sha256": "235716d97a032a577ba9a01c3835e68dd59d88da85c01c90b67c8e6f3262d635",
+      "same_first_reply": true,
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 602,
+        "output_tokens": 100,
+        "operation": "literal",
+        "candidate_sha256": "8312788dbd192764097fb33e270572f6c6d4fae28e8e31a2e90e0c3b2d178b80",
+        "audit": "passed"
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 602,
+        "output_tokens": 100,
+        "operation": "literal",
+        "candidate_sha256": "8312788dbd192764097fb33e270572f6c6d4fae28e8e31a2e90e0c3b2d178b80",
+        "audit": "passed"
+      }
+    },
+    "tqdm-01": {
+      "case_sha256": "ba3c45a4fd42375a3b2788f1ab718168523c89e2596e92e793cb3059353300e0",
+      "audit_sha256": "dfde6c6a464f9488725d6246bd93bc2814852d88fb4c603c224dc711577a1348",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 1242,
+        "output_tokens": 98
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "invalid"
+        ],
+        "input_tokens": 1110,
+        "output_tokens": 98
+      }
+    },
+    "tqdm-07": {
+      "case_sha256": "5c3abb46c2a53e67f33c6e768667b6cac7bde35dfd801fdb72b0914cb8fd4c65",
+      "audit_sha256": "6e02e554cf137fa4974b431141af781bf9d098ebc32802584168766de7dae891",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "invalid"
+        ],
+        "input_tokens": 887,
+        "output_tokens": 136
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "invalid"
+        ],
+        "input_tokens": 801,
+        "output_tokens": 134
+      }
+    },
+    "youtube-dl-03": {
+      "case_sha256": "d60e94dc8ee03f72e979d9535bc251492cb08235dbdb4dfee8a9c0476492a76e",
+      "audit_sha256": "4f7672594727a17ffe71624c6b9548f29306aea359d13ac64191c9cb57cb8d91",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "fail"
+        ],
+        "input_tokens": 824,
+        "output_tokens": 93
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 717,
+        "output_tokens": 126
+      }
+    },
+    "youtube-dl-11": {
+      "case_sha256": "90a79e15327033d7bde82d6ffd95648de91a97abe8bcea51c07d1230f18f25bb",
+      "audit_sha256": "75c3947b0ea7680dcc03dfa4d739dfde22e6fcca77ae2f89e7464586699bff89",
+      "same_first_reply": true,
+      "default": {
+        "status": "rejected",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 382,
+        "output_tokens": 67
+      },
+      "grounded": {
+        "status": "rejected",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 382,
+        "output_tokens": 67
+      }
+    },
+    "youtube-dl-13": {
+      "case_sha256": "5a74c30431e452d499cbc3b274cf669eedaccecd9527efcc509d97dbcc333f4b",
+      "audit_sha256": "4f1c16d58d15617f36364ab3a724924a4fed1f86516e76aa1ab593ab9d056614",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 897,
+        "output_tokens": 128
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 817,
+        "output_tokens": 128
+      }
+    },
+    "youtube-dl-17": {
+      "case_sha256": "43a7581d3eb38fb8e9979f363bed8e0f1a55a72bec414a34e3f11bc3389a3146",
+      "audit_sha256": "4810a8735a50e4a6e17f04c3ba4b219e20bde8ca8425d186f1d4337dc966a4f6",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "incomplete",
+          "incomplete"
+        ],
+        "input_tokens": 898,
+        "output_tokens": 72
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 352,
+        "output_tokens": 36,
+        "operation": "reindent",
+        "candidate_sha256": "c73e473135b13faa977e8b7e4f677e560710b56d39d80520bd0227370c797e1d",
+        "audit": "passed"
+      }
+    },
+    "youtube-dl-27": {
+      "case_sha256": "78e327dbb762d42b152b01701d69e8e7b99ac9389fe922290a183cda43480f9c",
+      "audit_sha256": "139b326eb9b241eea1d23c674cef4086c8bd245198addbb69153e3088502e897",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 1197,
+        "output_tokens": 179
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 1095,
+        "output_tokens": 187
+      }
+    },
+    "youtube-dl-28": {
+      "case_sha256": "21b15d72bb2069367ae271a3c650f3fd6cba24d171db45a5da731577df3a23ce",
+      "audit_sha256": "c20fba4285337a61672f26948b49a25b77d7cccd63945cfd4f30818ab035a338",
+      "same_first_reply": true,
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 496,
+        "output_tokens": 61,
+        "operation": "literal",
+        "candidate_sha256": "18f1413e6fea5058f5fb18ac1c3159fe146c818d6f17768edf456175385627a4",
+        "audit": "passed"
+      },
+      "grounded": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 496,
+        "output_tokens": 61,
+        "operation": "literal",
+        "candidate_sha256": "18f1413e6fea5058f5fb18ac1c3159fe146c818d6f17768edf456175385627a4",
+        "audit": "passed"
+      }
+    },
+    "youtube-dl-43": {
+      "case_sha256": "54511c9dc80cbe9c7a77ff527c095486dfca0d192438e2d2e74bad43727c189e",
+      "audit_sha256": "ad921c66fd22d2bb4e8293107abb5711f1e219d7372ceca4e214a894a9559806",
+      "same_first_reply": true,
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 798,
+        "output_tokens": 170
+      },
+      "grounded": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 719,
+        "output_tokens": 170
+      }
+    }
+  }
+}

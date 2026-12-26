@@ -1,0 +1,43 @@
+{
+  "training_sha256": "b366d2f3841e660f43ad163cfc980625586c26ee1634aac4ae73451260331124",
+  "train": 128,
+  "test": 20,
+  "cells": {
+    "base_default": {
+      "calls": 40,
+      "input_tokens": 18058,
+      "output_tokens": 1082,
+      "executed_tasks": 0,
+      "ending_in_rejection": 0,
+      "accepted": [],
+      "accepted_on_retry": []
+    },
+    "base_grounded": {
+      "calls": 40,
+      "input_tokens": 15745,
+      "output_tokens": 1112,
+      "executed_tasks": 0,
+      "ending_in_rejection": 0,
+      "accepted": [],
+      "accepted_on_retry": []
+    },
+    "tuned_default": {
+      "calls": 40,
+      "input_tokens": 18451,
+      "output_tokens": 1127,
+      "executed_tasks": 4,
+      "ending_in_rejection": 0,
+      "accepted": [],
+      "accepted_on_retry": []
+    },
+    "tuned_grounded": {
+      "calls": 40,
+      "input_tokens": 16213,
+      "output_tokens": 1016,
+      "executed_tasks": 4,
+      "ending_in_rejection": 0,
+      "accepted": [],
+      "accepted_on_retry": []
+    }
+  }
+}

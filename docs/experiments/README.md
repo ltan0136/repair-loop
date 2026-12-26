@@ -1,5 +1,7 @@
 # What fixed the three regressions?
 
+[Follow-up on 20 historical defects, the 128-example adapter and complete-module verification](transfer-v2.md)
+
 For the four **development** issues the same Qwen3-4B checkpoint went from 1 to 4 verified fixes. It produced identical first replies in both arms of the final run. Every extra fix came on a retry. We inspected these failures while designing the policy. The strongest evidence is that the interface and feedback mattered on these specific issues. Generalization needs a separate test.
 
 ## Failure analysis

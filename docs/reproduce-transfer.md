@@ -70,9 +70,10 @@ run_pair Qwen2.5-Coder-0.5B-Instruct-BF16 base
 run_pair Qwen2.5-Coder-0.5B-Instruct-BF16-LoRA tuned
 run_pair Qwen3-4B-Instruct-2507-Q4_K_M larger
 python scripts/adapter_ab.py runs/base runs/tuned runs/train.jsonl runs/adapter/metrics.json
+python scripts/action_control.py runs/held runs/larger
 ~~~
 
-Each pair alternates execution order and uses the unmodified mini-SWE-agent 3.1.0 `DefaultAgent` for the control in our common restricted environment. The output budget, seed, issue, test fingerprints and first prompt must match. The comparison tool also checks training IDs, revisions and fingerprints against the student runs. Model pretraining contamination cannot be ruled out. Any model server error invalidates a run. Use fresh directories and retain failures. Raw traces and generated source remain private by default.
+The final command reuses the exact first reply from the default arm, with one action and no model call, to measure differences in how edits are applied. Each live pair alternates execution order and uses the unmodified mini-SWE-agent 3.1.0 `DefaultAgent` for the control in our common restricted environment. The output budget, seed, issue, test fingerprints and first prompt must match. The comparison tool also checks training IDs, revisions and fingerprints against the student runs. Model pretraining contamination cannot be ruled out. Any model server error invalidates a run. Use fresh directories and retain failures. Raw traces and generated source remain private by default.
 
 ## Recover an upstream review patch
 
