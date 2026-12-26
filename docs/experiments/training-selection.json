@@ -1,0 +1,18 @@
+{
+  "raw": 164,
+  "verified": 128,
+  "categories": {
+    "missing logic": 24,
+    "operator misuse": 21,
+    "excess logic": 25,
+    "variable misuse": 17,
+    "value misuse": 34,
+    "function misuse": 7
+  },
+  "excluded": {
+    "scope": 14,
+    "too_few_red_inputs": 18,
+    "size_or_tests": 4
+  },
+  "held_checks": 783
+}

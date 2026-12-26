@@ -1,0 +1,37 @@
+{
+  "methods": 66,
+  "module_sha256": {
+    "buggy": "5b70bf29db38f7c7f1dc3bd452cc0e812f59fbd09df70981a12ea215891b7c21",
+    "fixed": "1e1b10bf5a3751b9a6cf3c94577e84b6a726ef2f3f670e6f655d04f256e45155",
+    "candidate": "fdc25b701de951560b8ae3ed40510518877bee88ca8f69ad907d26b64395eac2"
+  },
+  "counts": {
+    "buggy": {
+      "pass": 64,
+      "fail": 2
+    },
+    "fixed": {
+      "pass": 66
+    },
+    "candidate": {
+      "pass": 66
+    }
+  },
+  "candidate_regressions": [],
+  "candidate_fixes": [
+    "test_empty",
+    "test_empty_ff"
+  ],
+  "nonunanimous_or_failing": {
+    "test_empty": {
+      "buggy": "fail",
+      "fixed": "pass",
+      "candidate": "pass"
+    },
+    "test_empty_ff": {
+      "buggy": "fail",
+      "fixed": "pass",
+      "candidate": "pass"
+    }
+  }
+}

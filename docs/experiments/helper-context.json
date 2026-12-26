@@ -1,0 +1,55 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "seed": 421,
+  "budget": 3,
+  "totals": {
+    "pairs": 1,
+    "adaptive_only": [],
+    "default_only": [],
+    "default": {
+      "accepted": 0,
+      "calls": 3,
+      "public_candidates_executed": 3,
+      "input_tokens": 4447,
+      "output_tokens": 143,
+      "elapsed_seconds": 22.481,
+      "audited": 0
+    },
+    "adaptive": {
+      "accepted": 0,
+      "calls": 3,
+      "public_candidates_executed": 3,
+      "input_tokens": 2710,
+      "output_tokens": 348,
+      "elapsed_seconds": 27.535,
+      "audited": 0
+    }
+  },
+  "tasks": {
+    "1338": {
+      "case_sha256": "f46cfe9f694a6c8e8259824891f6974c4cd9df46dd06d6a3bc65036c1dd59580",
+      "audit_sha256": "b9e0266d2c560562292b065e30fc72ab77a4f77e8b9aba8af38fd7731e0a244a",
+      "same_first_reply": true,
+      "adaptive": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 2710,
+        "output_tokens": 348
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 4447,
+        "output_tokens": 143
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "training_ids": [
+    "more-itertools-1309"
+  ],
+  "max_new_tokens": 192,
+  "tasks": {
+    "more-itertools-1338": {
+      "base": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 192
+      },
+      "adapter": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 192
+      }
+    },
+    "more-itertools-1342": {
+      "base": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 192
+      },
+      "adapter": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 192
+      }
+    }
+  }
+}

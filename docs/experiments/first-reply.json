@@ -1,0 +1,42 @@
+{
+  "kind": "fixed_default_first_reply",
+  "cases": 20,
+  "accepted": {
+    "default": 6,
+    "contextual": 7,
+    "grounded": 7
+  },
+  "changes": {
+    "bugsinpy-youtube-dl-17": {
+      "reply_sha256": "cba32b089970e9ba1c40efe39cfe512692336b6c37693b21a821821733769ab8",
+      "replay": {
+        "default": {
+          "status": "exhausted",
+          "attempt": {
+            "sha256": "25c507eb8d01e05cd07fb158f0a475f3073102ef5163f45fee5e0d42ac8a14d2",
+            "status": "incomplete",
+            "count": 0
+          }
+        },
+        "contextual": {
+          "status": "accepted",
+          "attempt": {
+            "operation": "reindent",
+            "sha256": "c73e473135b13faa977e8b7e4f677e560710b56d39d80520bd0227370c797e1d",
+            "status": "pass",
+            "count": 1
+          }
+        },
+        "grounded": {
+          "status": "accepted",
+          "attempt": {
+            "operation": "reindent",
+            "sha256": "c73e473135b13faa977e8b7e4f677e560710b56d39d80520bd0227370c797e1d",
+            "status": "pass",
+            "count": 1
+          }
+        }
+      }
+    }
+  }
+}

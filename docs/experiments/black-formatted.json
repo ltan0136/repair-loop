@@ -1,0 +1,11 @@
+{
+  "status": "accepted",
+  "stages": 2,
+  "patch_sha256": "4010d4b3813cf55816f6ee92983eca25510f5b046c727b60bbc6ae6d67c6cbd8",
+  "formatted_patch_sha256": "5b569b76184c94b3b882397e87a5d492c17206b0348a627437759a217a53b267",
+  "format": {
+    "tool": "ruff",
+    "input_sha256": "bf4d14b3f0e0da070bf7fd089b88adec2b64bd1af9a0b566a729ecc9b7120469",
+    "output_sha256": "fdc25b701de951560b8ae3ed40510518877bee88ca8f69ad907d26b64395eac2"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "seed": 421,
+  "max_tokens": 192,
+  "summary": {
+    "id": "black-empty-inputs",
+    "base": "bbc09a4f013f2a584f143f3f5e3f76f6082367d4",
+    "target": "black.py",
+    "integration_sha256": "c498377c4297e1d6fc94cc77ae733667aedde4d31a382b35d697c24f9606f442",
+    "status": "accepted",
+    "integration": {
+      "before": {
+        "status": "fail",
+        "count": 2
+      },
+      "after": {
+        "status": "pass",
+        "count": 2
+      }
+    },
+    "stages": [
+      {
+        "case_sha256": "5999d6a7eb159cf16ae208da16ee96065b4bc286f11b543800aef1f7976ca85f",
+        "policy": "grounded",
+        "budget": 3,
+        "lines": [
+          602,
+          613
+        ],
+        "attempts": [
+          {
+            "operation": "literal",
+            "sha256": "ab265dd7a9ef3b81dd4b10c9ff01f112bfd6920d5e7216e50bcef601dd01da14",
+            "status": "pass",
+            "count": 1
+          }
+        ],
+        "status": "accepted",
+        "replies": [
+          "{\n  \"old\": \"newline = \\\"\\\\r\\\\n\\\" if b\\\"\\\\r\\\\n\\\" == lines[0][-2:] else \\\"\\\\n\\\"\",\n  \"new\": \"newline = '\\\\r\\\\n' if lines and b'\\\\r\\\\n' == lines[0][-2:] else '\\\\n'\"\n}"
+        ]
+      },
+      {
+        "case_sha256": "2424524b033684b6a08402ff82ddfa6c9cb5c32d6e5273a4165d36d6f2174124",
+        "policy": "grounded",
+        "budget": 3,
+        "lines": [
+          623,
+          647
+        ],
+        "attempts": [
+          {
+            "operation": "literal",
+            "sha256": "bf4d14b3f0e0da070bf7fd089b88adec2b64bd1af9a0b566a729ecc9b7120469",
+            "status": "pass",
+            "count": 1
+          }
+        ],
+        "status": "accepted",
+        "replies": [
+          "{\n  \"old\": \"if src_txt[-1] != \\\"\\\\n\\\":\\n        src_txt += \\\"\\\\n\\\"\",\n  \"new\": \"if src_txt and src_txt[-1] != \\\"\\\\n\\\":\\n        src_txt += \\\"\\\\n\\\"\"\n}"
+        ]
+      }
+    ]
+  },
+  "patch_sha256": "4010d4b3813cf55816f6ee92983eca25510f5b046c727b60bbc6ae6d67c6cbd8"
+}

@@ -1,0 +1,322 @@
+{
+  "black-17": {
+    "repo": "psf/black",
+    "file": "black.py",
+    "buggy": "bbc09a4f013f2a584f143f3f5e3f76f6082367d4",
+    "fixed": "7fc6ce990669464f5172b63fafa3724f5f308be3",
+    "buggy_sha256": "5b70bf29db38f7c7f1dc3bd452cc0e812f59fbd09df70981a12ea215891b7c21",
+    "fixed_sha256": "1e1b10bf5a3751b9a6cf3c94577e84b6a726ef2f3f670e6f655d04f256e45155",
+    "buggy_lines": [
+      602,
+      613
+    ],
+    "fixed_lines": [
+      602,
+      616
+    ]
+  },
+  "cookiecutter-03": {
+    "repo": "cookiecutter/cookiecutter",
+    "file": "cookiecutter/prompt.py",
+    "buggy": "5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+    "fixed": "7129d474206761a6156925db78eee4b62a0e3944",
+    "buggy_sha256": "05b13d1d0305c2277f46426ea1f2f84a64a3a8c28d3e94e6417e0e515a0f83e3",
+    "fixed_sha256": "a7a2432107e8f6d6e75b2b110a8d9f773ff1f81eb3ee5255b65d1701531b6732",
+    "buggy_lines": [
+      61,
+      93
+    ],
+    "fixed_lines": [
+      61,
+      93
+    ]
+  },
+  "luigi-24": {
+    "repo": "spotify/luigi",
+    "file": "luigi/contrib/spark.py",
+    "buggy": "572fce617a3b8133983cdee2b2cc336a65af5abe",
+    "fixed": "8a4f73296f237fcf8182c342e62c2cb201c717df",
+    "buggy_sha256": "45b1b1e4916411a5fa953411e6b0cf338cc4ed9f818baa0671e0b0f611a21ab9",
+    "fixed_sha256": "b69aa821fb79c82ac843ee3c220fd61eec4e7dfc5da17c66dd2603c14fa89f96",
+    "buggy_lines": [
+      268,
+      273
+    ],
+    "fixed_lines": [
+      268,
+      273
+    ]
+  },
+  "scrapy-02": {
+    "repo": "scrapy/scrapy",
+    "file": "scrapy/utils/datatypes.py",
+    "buggy": "f02c3d1dcf3e4880388d19e961e7911be5dc54ff",
+    "fixed": "439a3e59b8e858441f8d97dbc32f398db392330d",
+    "buggy_sha256": "33d1dbfc6232d84ed98bbf5a73121e3c3f163ff9ecd20238186ce5ae3fca5e15",
+    "fixed_sha256": "c8cf1ea104a1cfbad125a73c984a951caf77288cee137f653909c1ca7c2c0362",
+    "buggy_lines": [
+      317,
+      320
+    ],
+    "fixed_lines": [
+      317,
+      321
+    ]
+  },
+  "scrapy-17": {
+    "repo": "scrapy/scrapy",
+    "file": "scrapy/utils/response.py",
+    "buggy": "ebef6d7c6dd8922210db8a4a44f48fe27ee0cd16",
+    "fixed": "65c7c05060fd2d1fc161d4904243d5e0b31e202b",
+    "buggy_sha256": "7b859bc270b87a1d67a791075431c19ac4c8897b3b7ab5e284cec02226fe06e6",
+    "fixed_sha256": "074fc53cd33a5ac37fc482c1ef754de22f8f44e79497bec57ad1010e27247464",
+    "buggy_lines": [
+      48,
+      57
+    ],
+    "fixed_lines": [
+      48,
+      51
+    ]
+  },
+  "scrapy-18": {
+    "repo": "scrapy/scrapy",
+    "file": "scrapy/responsetypes.py",
+    "buggy": "41588397c04356f2b0c393b61ed68271a08d6ccd",
+    "fixed": "cabed6f183cfb2ab778c57be8c75802fec5e54d4",
+    "buggy_sha256": "23f464888c36c4d06de5f3bfa8bc5adf0ebe8eac94d01af3e86f820f0153e6e4",
+    "fixed_sha256": "ba23338d8bf2035897aef94148b2ab4fe877a4a663647835db623a760026b6d0",
+    "buggy_lines": [
+      60,
+      66
+    ],
+    "fixed_lines": [
+      60,
+      67
+    ]
+  },
+  "scrapy-29": {
+    "repo": "scrapy/scrapy",
+    "file": "scrapy/utils/request.py",
+    "buggy": "5c4666a3d489bd3efa2e188de58721a125a5bfad",
+    "fixed": "8d45b3c4810cb5304ba1193b45697a0df1157326",
+    "buggy_sha256": "86116bbcaaf21adee0a99caffdb9fc28dac4fd22264de8fb7411391b43684a11",
+    "fixed_sha256": "bbdba6017349cd6ad383753d7e64fa2a1c38d17c79e88873290fdb28e467a4fc",
+    "buggy_lines": [
+      73,
+      87
+    ],
+    "fixed_lines": [
+      73,
+      87
+    ]
+  },
+  "thefuck-01": {
+    "repo": "nvbn/thefuck",
+    "file": "thefuck/rules/pip_unknown_command.py",
+    "buggy": "2ced7a7f33ae0bec3ffc7a43ce95330bdf6cfcb9",
+    "fixed": "444908ce1c17767ef4aaf9e0b4950497914f7f63",
+    "buggy_sha256": "879454997d1d40a415e410ee1c373500d39366c67b6378b83980004c30405a34",
+    "fixed_sha256": "738e569c7edff9bf943148ac6c30c21176608ab27ac8f59d399712be6181f522",
+    "buggy_lines": [
+      14,
+      19
+    ],
+    "fixed_lines": [
+      14,
+      19
+    ]
+  },
+  "thefuck-13": {
+    "repo": "nvbn/thefuck",
+    "file": "thefuck/rules/git_branch_exists.py",
+    "buggy": "2af65071d84a7d1d14a4126364d9b4c9b5241f3c",
+    "fixed": "237bc579994de633fe104714156ddfa925a50b6e",
+    "buggy_sha256": "7f77d0ac3e5081f0f97ae247d682aa4cbfb77c8c7304412de16586d2eb69c652",
+    "fixed_sha256": "222f5e218e0e75d0c3e9682c900e07f996900b083eca05bfa26527a3ace260e4",
+    "buggy_lines": [
+      8,
+      11
+    ],
+    "fixed_lines": [
+      8,
+      10
+    ]
+  },
+  "thefuck-15": {
+    "repo": "nvbn/thefuck",
+    "file": "thefuck/rules/git_add.py",
+    "buggy": "3a39deb485995e67afb1919972cd1c9aaedf4c32",
+    "fixed": "41707b80c61acadb7c87b0efcbf10f4186dc5937",
+    "buggy_sha256": "f0648a0184fe5d23e61b8bfc253a4de9c53f8437585ae11b09409babb899eb08",
+    "fixed_sha256": "1f07c86764101d3ee018f659758f605d9580aacede2a637b7478008c1946d0e5",
+    "buggy_lines": [
+      7,
+      9
+    ],
+    "fixed_lines": [
+      7,
+      8
+    ]
+  },
+  "tornado-09": {
+    "repo": "tornadoweb/tornado",
+    "file": "tornado/httputil.py",
+    "buggy": "c9d2a3fa573987629ad576e991c2f3b65f4daab4",
+    "fixed": "86cc31f52992fb9d11f92de6fd5496842fea2265",
+    "buggy_sha256": "72ca1125172bb23e1864782175cee25d383a144ea1073e60923e398b9bcb4a0f",
+    "fixed_sha256": "53589d46bd5a93d58e91ea0245e6b9f33221204f219f262848a58afd2c43c01b",
+    "buggy_lines": [
+      592,
+      625
+    ],
+    "fixed_lines": [
+      592,
+      627
+    ]
+  },
+  "tqdm-01": {
+    "repo": "tqdm/tqdm",
+    "file": "tqdm/contrib/__init__.py",
+    "buggy": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+    "fixed": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+    "buggy_sha256": "205b5254a0cb1b7c2f86362a2b49cc39e125a50adb023ec02b398fb7a638ca77",
+    "fixed_sha256": "a1945e32fc8264d4b09a1da2eea2fcb22ef6b3f52107f8eecaa50d6fd48f6438",
+    "buggy_lines": [
+      24,
+      41
+    ],
+    "fixed_lines": [
+      24,
+      41
+    ]
+  },
+  "tqdm-07": {
+    "repo": "tqdm/tqdm",
+    "file": "tqdm/_main.py",
+    "buggy": "caefe02fd6f3165e5634460ab20caf4c60400120",
+    "fixed": "4efd35246c924236f34d8130b1055a3c3ba78605",
+    "buggy_sha256": "1ab4c5eba754112c94f465973614a5612e99ebce727d528a8451c9244334c65b",
+    "fixed_sha256": "e5ff3ade9dbf6ace16987c3bfb06eafe77e3223d7f68129934bdbbb7ff94d256",
+    "buggy_lines": [
+      92,
+      92
+    ],
+    "fixed_lines": [
+      92,
+      92
+    ]
+  },
+  "youtube-dl-03": {
+    "repo": "ytdl-org/youtube-dl",
+    "file": "youtube_dl/utils.py",
+    "buggy": "f5469da9e6e259c1690c7ef54f1da1c19f65036f",
+    "fixed": "95f3f7c20a05e7ac490e768b8470b20538ef8581",
+    "buggy_sha256": "2966852de45302b2e4073596085553027760bc6bd5f6e4fb68696b67f49e55c4",
+    "fixed_sha256": "1cfb72601e8a104fc724658656a450242fb64cf9b96028283435ded781ce3f98",
+    "buggy_lines": [
+      593,
+      599
+    ],
+    "fixed_lines": [
+      593,
+      599
+    ]
+  },
+  "youtube-dl-11": {
+    "repo": "ytdl-org/youtube-dl",
+    "file": "youtube_dl/utils.py",
+    "buggy": "b568561eba6f4aceb87419e21aba11567c5de7da",
+    "fixed": "348c6bf1c1a00eec323d6e21ff7b9b12699afe04",
+    "buggy_sha256": "83b54c3c5e5829be05cf538d9faf554bd9b80c292b065d86e1668b9b7ffc4477",
+    "fixed_sha256": "6188f91ef3c8034d0ae2b77def0bfbcb31940648ecaba06f03cb8be20b41cf53",
+    "buggy_lines": [
+      3520,
+      3525
+    ],
+    "fixed_lines": [
+      3520,
+      3525
+    ]
+  },
+  "youtube-dl-13": {
+    "repo": "ytdl-org/youtube-dl",
+    "file": "youtube_dl/utils.py",
+    "buggy": "6945b9e78f38284eb4e440b7badea2fc60b66c2f",
+    "fixed": "fad4ceb53404227f471af2f3544c4c14a5df4acb",
+    "buggy_sha256": "b4ebc3445586a0c74988a734bc856cf5aff7ce47ceca2d8a4c54846dcd964286",
+    "fixed_sha256": "c58195f2857f8c0e75c6268c7537fff5cbd543be9add806a0b41824bb9dab776",
+    "buggy_lines": [
+      1866,
+      1878
+    ],
+    "fixed_lines": [
+      1866,
+      1878
+    ]
+  },
+  "youtube-dl-17": {
+    "repo": "ytdl-org/youtube-dl",
+    "file": "youtube_dl/utils.py",
+    "buggy": "4bf22f7a1014c55e3358b5a419945071b152eafc",
+    "fixed": "5b232f46dcbdc805507c02edd4fd598f31d544d5",
+    "buggy_sha256": "a48359c076e29b44d95b38a8e153bb91d3ecf6a02a83ad46f555ec23ff3277cb",
+    "fixed_sha256": "2966852de45302b2e4073596085553027760bc6bd5f6e4fb68696b67f49e55c4",
+    "buggy_lines": [
+      2734,
+      2739
+    ],
+    "fixed_lines": [
+      2734,
+      2741
+    ]
+  },
+  "youtube-dl-27": {
+    "repo": "ytdl-org/youtube-dl",
+    "file": "youtube_dl/utils.py",
+    "buggy": "d631d5f9f27f93767226192e4288990413fa9dbd",
+    "fixed": "db2fe38b5508cbd28b89893219d9cccd41406851",
+    "buggy_sha256": "ad96dcee56a993032c65893a827a5518fc8ebad2e646f960a195332f1e3b8bac",
+    "fixed_sha256": "3192368efd4d93780d9ca9cd6a2c42bb8ba5fd228a3d98f5d0bb346ba4f22a79",
+    "buggy_lines": [
+      1977,
+      1987
+    ],
+    "fixed_lines": [
+      1977,
+      1987
+    ]
+  },
+  "youtube-dl-28": {
+    "repo": "ytdl-org/youtube-dl",
+    "file": "youtube_dl/utils.py",
+    "buggy": "bd1512d19649c280197729814766d590ea6c023b",
+    "fixed": "7aefc49c4013efb5056b2c1237e22c52cb5d3c49",
+    "buggy_sha256": "3554d592bad825b2dae17f088f0fa7d0811324d352794be8172fedbf9eadeefc",
+    "fixed_sha256": "82bb5a25ebcff9832d4e3a6fd4742723e69527e39fc51ad360e4f54df53b5078",
+    "buggy_lines": [
+      385,
+      402
+    ],
+    "fixed_lines": [
+      385,
+      406
+    ]
+  },
+  "youtube-dl-43": {
+    "repo": "ytdl-org/youtube-dl",
+    "file": "youtube_dl/utils.py",
+    "buggy": "cecaaf3f58ad9f544dbb79af1e565d9353fa2b2d",
+    "fixed": "d6c7a367e88096bb17e323954002c084477fe908",
+    "buggy_sha256": "6452e59a02035f4a1c04fb3094adf6f882a1b6c5d741432ae1a2f6beb7a1b793",
+    "fixed_sha256": "a2752a94d9052e1d77544304553ce37d8bee5df2094bf65cac6f93fda351d4ac",
+    "buggy_lines": [
+      1089,
+      1093
+    ],
+    "fixed_lines": [
+      1089,
+      1093
+    ]
+  }
+}

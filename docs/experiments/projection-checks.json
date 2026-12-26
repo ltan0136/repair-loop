@@ -1,0 +1,130 @@
+{
+  "counts": {
+    "default": 6,
+    "grounded": 8
+  },
+  "verified": {
+    "black-17/default": {
+      "target": "black.py",
+      "patch_sha256": "2cb3d37561e647f0f72c7ae48784c3ed549b8a5adb41a95c6714fcd441cf8efb",
+      "module_sha256": "ab265dd7a9ef3b81dd4b10c9ff01f112bfd6920d5e7216e50bcef601dd01da14",
+      "git_apply": true,
+      "parse": true,
+      "upstream": {
+        "test_empty": {
+          "buggy": "fail",
+          "fixed": "pass",
+          "candidate": "fail"
+        },
+        "test_empty_ff": {
+          "buggy": "fail",
+          "fixed": "pass",
+          "candidate": "pass"
+        }
+      }
+    },
+    "black-17/grounded": {
+      "target": "black.py",
+      "patch_sha256": "2cb3d37561e647f0f72c7ae48784c3ed549b8a5adb41a95c6714fcd441cf8efb",
+      "module_sha256": "ab265dd7a9ef3b81dd4b10c9ff01f112bfd6920d5e7216e50bcef601dd01da14",
+      "git_apply": true,
+      "parse": true,
+      "upstream": {
+        "test_empty": {
+          "buggy": "fail",
+          "fixed": "pass",
+          "candidate": "fail"
+        },
+        "test_empty_ff": {
+          "buggy": "fail",
+          "fixed": "pass",
+          "candidate": "pass"
+        }
+      }
+    },
+    "luigi-24/default": {
+      "target": "luigi/contrib/spark.py",
+      "patch_sha256": "e5c9bea8c0bdfb8a8b3f8575bdcb431924d1c7b3e475e8a1506e80c0c1cff218",
+      "module_sha256": "b69aa821fb79c82ac843ee3c220fd61eec4e7dfc5da17c66dd2603c14fa89f96",
+      "git_apply": true,
+      "parse": true
+    },
+    "luigi-24/grounded": {
+      "target": "luigi/contrib/spark.py",
+      "patch_sha256": "e5c9bea8c0bdfb8a8b3f8575bdcb431924d1c7b3e475e8a1506e80c0c1cff218",
+      "module_sha256": "b69aa821fb79c82ac843ee3c220fd61eec4e7dfc5da17c66dd2603c14fa89f96",
+      "git_apply": true,
+      "parse": true
+    },
+    "scrapy-17/default": {
+      "target": "scrapy/utils/response.py",
+      "patch_sha256": "34477c135d2f32f5de6b833080e050c9a777070a1c7796d84b999d9d9204364f",
+      "module_sha256": "9eb64d1859fde587d3681aa36fb3813a0cecbcf3065ca3e71eb04922d4db89bd",
+      "git_apply": true,
+      "parse": true
+    },
+    "scrapy-17/grounded": {
+      "target": "scrapy/utils/response.py",
+      "patch_sha256": "34477c135d2f32f5de6b833080e050c9a777070a1c7796d84b999d9d9204364f",
+      "module_sha256": "9eb64d1859fde587d3681aa36fb3813a0cecbcf3065ca3e71eb04922d4db89bd",
+      "git_apply": true,
+      "parse": true
+    },
+    "scrapy-18/grounded": {
+      "target": "scrapy/responsetypes.py",
+      "patch_sha256": "a3d8222cc11378bb0ab5425272fb4f4732a4402942299adecc357a602256e852",
+      "module_sha256": "c339bc18b714923fe0b7f0968bfb5e48cdea9ad829733bae9ccd3ea062cd5b7e",
+      "git_apply": true,
+      "parse": true
+    },
+    "scrapy-29/default": {
+      "target": "scrapy/utils/request.py",
+      "patch_sha256": "6e60eabef6f1c7e18f9f50ac847aef6e0127bb228c8f79c40f67bf36aa0c70e5",
+      "module_sha256": "a8acd6e2a13443b21b22871ce825cc5f7212795f3c4ed8c9a1acd5235e29b670",
+      "git_apply": true,
+      "parse": true
+    },
+    "scrapy-29/grounded": {
+      "target": "scrapy/utils/request.py",
+      "patch_sha256": "6e60eabef6f1c7e18f9f50ac847aef6e0127bb228c8f79c40f67bf36aa0c70e5",
+      "module_sha256": "a8acd6e2a13443b21b22871ce825cc5f7212795f3c4ed8c9a1acd5235e29b670",
+      "git_apply": true,
+      "parse": true
+    },
+    "tornado-09/default": {
+      "target": "tornado/httputil.py",
+      "patch_sha256": "eef46a770c34fb79d6165c9348a5c1d686bf927be3c8744fe0f858a10e977286",
+      "module_sha256": "c0ba23f24d50f0157908ce407f81cf696bf51f8421abaafbf896acc3e047a481",
+      "git_apply": true,
+      "parse": true
+    },
+    "tornado-09/grounded": {
+      "target": "tornado/httputil.py",
+      "patch_sha256": "eef46a770c34fb79d6165c9348a5c1d686bf927be3c8744fe0f858a10e977286",
+      "module_sha256": "c0ba23f24d50f0157908ce407f81cf696bf51f8421abaafbf896acc3e047a481",
+      "git_apply": true,
+      "parse": true
+    },
+    "youtube-dl-17/grounded": {
+      "target": "youtube_dl/utils.py",
+      "patch_sha256": "8a860bedcb39dd0e20ba1bd3a3763c873a48c09a510fdeb802910352b44459c4",
+      "module_sha256": "2966852de45302b2e4073596085553027760bc6bd5f6e4fb68696b67f49e55c4",
+      "git_apply": true,
+      "parse": true
+    },
+    "youtube-dl-28/default": {
+      "target": "youtube_dl/utils.py",
+      "patch_sha256": "cc5b4f5d7ee48bd13196ec97d5711f500021019675fc78265b98302a3cc74dea",
+      "module_sha256": "d0832d43100d3533f96473c97ea612d258267426ab1838ae2bf4b7541dbd824c",
+      "git_apply": true,
+      "parse": true
+    },
+    "youtube-dl-28/grounded": {
+      "target": "youtube_dl/utils.py",
+      "patch_sha256": "cc5b4f5d7ee48bd13196ec97d5711f500021019675fc78265b98302a3cc74dea",
+      "module_sha256": "d0832d43100d3533f96473c97ea612d258267426ab1838ae2bf4b7541dbd824c",
+      "git_apply": true,
+      "parse": true
+    }
+  }
+}
