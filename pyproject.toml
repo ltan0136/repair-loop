@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repair-loop"
+version = "0.1.0"
+description = "Evaluate and repair reproducible Python regressions with mini-SWE-agent"
+requires-python = ">=3.11"
+dependencies = ["mini-swe-agent==3.1.0"]
+
+[project.scripts]
+repair-loop = "repairloop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

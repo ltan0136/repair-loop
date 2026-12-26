@@ -1,0 +1,153 @@
+"""A public repair loop followed by one independent decision."""
+
+import hashlib
+import time
+
+from minisweagent.agents.default import DefaultAgent
+from minisweagent.exceptions import Submitted
+
+from .client import EditModel, InferenceError
+from .problem import Problem
+from .sandbox import Check, run_check
+
+SYSTEM = """You fix bugs in Python libraries. Return a JSON object with two strings.
+old is a unique substring copied EXACTLY from the source excerpt. Prefer a short expression.
+new is the corrected Python that will replace old once. Preserve indentation for multiline changes.
+Make the smallest correct fix. Do not change the tests. Always edit the original code."""
+
+
+class RecoveryAgent(DefaultAgent):
+    """Replan from the original source and the latest public failure."""
+
+    def query(self):
+        if self.n_calls and self.n_calls < self.config.step_limit:
+            first, task = self.messages[:2]
+            latest = self.messages[-1]["content"]
+            last_edit = self.messages[-2]["content"]
+            prompt = (
+                f"{self.extra_template_vars['task']}\n\nRejected edit:\n{last_edit}\n{latest}\n"
+                "Identify the missed condition. Try a different fix on the ORIGINAL lines. "
+                "Check the normal case as well as the failing boundary."
+            )
+            self.messages = [first, {**task, "content": prompt}]
+        return super().query()
+
+
+def finish(status: str):
+    raise Submitted(
+        {"role": "exit", "content": "", "extra": {"exit_status": status, "submission": ""}}
+    )
+
+
+class PublicEnvironment:
+    def __init__(self, problem: Problem, baseline: Check, recover: bool, run):
+        self.problem = problem
+        self.baseline = baseline
+        self.recover = recover
+        self.run = run
+        self.candidate: str | None = None
+        self.seen: set[str] = set()
+        self.attempts: list[dict] = []
+
+    def execute(self, action):
+        entry = {}
+        self.attempts.append(entry)
+        try:
+            source = self.problem.apply(action["raw"])
+        except (ValueError, RecursionError) as exc:
+            entry["status"] = "invalid"
+            return {
+                "output": f"Invalid edit: {exc}. Retry with a unique substring of the original source."
+            }
+        digest = hashlib.sha256(source.encode()).hexdigest()
+        entry["sha256"] = digest
+        if self.recover and digest in self.seen:
+            entry["status"] = "duplicate"
+            return {"output": "Already tried this change. It failed. Use a different edit."}
+        self.seen.add(digest)
+        files = {**self.problem.files, self.problem.target: source}
+        check = self.run(files, self.problem.public)
+        entry.update(check.summary())
+        if check.status == "pass":
+            if check.tests != self.baseline.tests:
+                finish("invalid_public_suite")
+            self.candidate = source
+            finish("candidate")
+        if check.status == "timeout":
+            return {"output": "Public test timed out. Check termination and lazy iteration."}
+        return {"output": f"Public test did not pass. Fix the original code.\n{check.detail}"}
+
+    def serialize(self):
+        return {}
+
+    def get_template_vars(self):
+        return {}
+
+
+def repair(problem: Problem, chat, *, policy="recover", budget=3, run=run_check) -> dict:
+    if policy not in ("default", "recover") or not 1 <= budget <= 10:
+        raise ValueError("Expected default or recover and a budget of 1 to 10 calls")
+    start = time.monotonic()
+    model = EditModel(chat)
+    trace = {
+        "schema": 1,
+        "id": problem.id,
+        "split": problem.split,
+        "base": problem.base,
+        "case_sha256": problem.fingerprint,
+        "policy": policy,
+        "budget": budget,
+        "model": getattr(chat, "model", "replay"),
+        "seed": getattr(chat, "seed", None),
+        "calls": model.calls,
+        "attempts": [],
+    }
+
+    def done(status):
+        trace["status"] = status
+        trace["seconds"] = round(time.monotonic() - start, 3)
+        return trace
+
+    public = run(problem.files, problem.public)
+    trace["public_base"] = public.summary()
+    if public.status != "fail":
+        if public.status != "pass":
+            trace["diagnostic"] = public.detail
+        return done("not_reproduced" if public.status == "pass" else "public_unavailable")
+
+    env = PublicEnvironment(problem, public, policy == "recover", run)
+    trace["attempts"] = env.attempts
+    agent_type = RecoveryAgent if policy == "recover" else DefaultAgent
+    agent = agent_type(
+        model,
+        env,
+        system_template=SYSTEM,
+        instance_template="{{ task }}",
+        step_limit=budget,
+        cost_limit=0,
+        context={"context_class": "full"},
+    )
+    try:
+        outcome = agent.run(task=problem.prompt(public.detail))
+    except InferenceError as exc:
+        trace["diagnostic"] = f"Local chat request failed ({exc})"
+        return done("inference_error")
+    if env.candidate is None:
+        return done(
+            "exhausted" if outcome["exit_status"] == "LimitsExceeded" else outcome["exit_status"]
+        )
+
+    # No route back to agent.run from here. Only aggregate verdicts enter the trace.
+    original = run(problem.files, problem.accept)
+    trace["accept_base"] = original.summary()
+    if original.status != "fail":
+        return done("acceptance_invalid")
+    selected = {**problem.files, problem.target: env.candidate}
+    verdict = run(selected, problem.accept)
+    trace["accept_candidate"] = verdict.summary()
+    if verdict.status not in ("pass", "fail") or original.tests != verdict.tests:
+        return done("acceptance_invalid")
+    if verdict.status == "fail":
+        return done("rejected")
+    trace["patch"] = problem.patch(env.candidate)
+    return done("accepted")
