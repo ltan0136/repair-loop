@@ -1,0 +1,138 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "seed": 421,
+  "budget": 3,
+  "tasks": {
+    "1309": {
+      "case_sha256": "29fc5de6188c6ecb900a138d237811d53db1d8b829c1f8399f32e656f54251bc",
+      "split": "train",
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 423,
+        "output_tokens": 42,
+        "seconds": 6.353,
+        "candidate_sha256": "10ad9c744f8ac3745dbd99ca63f5972d3845cec903b4bd8033096368f81d6c14",
+        "accept_tests": 10
+      },
+      "recover": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 423,
+        "output_tokens": 42,
+        "seconds": 2.516,
+        "candidate_sha256": "10ad9c744f8ac3745dbd99ca63f5972d3845cec903b4bd8033096368f81d6c14",
+        "accept_tests": 10
+      }
+    },
+    "1311": {
+      "case_sha256": "a4685ee73f0b1e090a7a910f1dfa8c4e3b49022a446f45732fa395160bf3d89d",
+      "split": "train",
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 1962,
+        "output_tokens": 174,
+        "seconds": 8.951
+      },
+      "recover": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 1859,
+        "output_tokens": 164,
+        "seconds": 18.493
+      }
+    },
+    "1338": {
+      "case_sha256": "e7a6a8dfd15b8998e3ff24edcb27a4daccc449c0e5670132398690d385ab1fcc",
+      "split": "dev",
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3864,
+        "output_tokens": 106,
+        "seconds": 17.856
+      },
+      "recover": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3681,
+        "output_tokens": 110,
+        "seconds": 19.379
+      }
+    },
+    "1342": {
+      "case_sha256": "a6183f56f761234cd52ca88d83394ad07e260d855113c058d9a4363e684accaf",
+      "split": "dev",
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3563,
+        "output_tokens": 242,
+        "seconds": 23.074
+      },
+      "recover": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3029,
+        "output_tokens": 224,
+        "seconds": 30.984
+      }
+    }
+  },
+  "edits": {
+    "10ad9c744f8ac3745dbd99ca63f5972d3845cec903b4bd8033096368f81d6c14": {
+      "old": "self._validator = validator or (lambda x: True)",
+      "new": "self._validator = validator if validator is not None else (lambda x: True)"
+    }
+  },
+  "totals": {
+    "pairs": 4,
+    "recover_only": [],
+    "default_only": [],
+    "default": {
+      "accepted": 1,
+      "calls": 10,
+      "public_candidates_executed": 7,
+      "input_tokens": 9812,
+      "output_tokens": 564,
+      "elapsed_seconds": 56.234
+    },
+    "recover": {
+      "accepted": 1,
+      "calls": 10,
+      "public_candidates_executed": 9,
+      "input_tokens": 8992,
+      "output_tokens": 540,
+      "elapsed_seconds": 71.372
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "task_ids": [
+    "more-itertools-1309",
+    "more-itertools-1311"
+  ],
+  "trainable_parameters": 540672,
+  "steps": 2,
+  "completion_tokens": [
+    28,
+    30
+  ],
+  "train_loss_before": [
+    1.313512,
+    1.018001
+  ],
+  "train_loss_after": [
+    1.087919,
+    0.863832
+  ],
+  "reload_match": true
+}
