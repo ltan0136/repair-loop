@@ -1,15 +1,20 @@
 import hashlib
 import json
+import shutil
 import unittest
 from dataclasses import replace
+from pathlib import Path
+from unittest.mock import patch
 
 from test_loop import FAIL, GOOD, PASS, PRIVATE, TASK, Chat, edit
 
 from repairloop.evidence import compare
+from repairloop.formatting import format_changes
 from repairloop.grounded import copies_example
 from repairloop.job import Job, Stage, localize, run_job
 from repairloop.loop import repair
 from repairloop.projection import original_patch
+from repairloop.sandbox import command
 from scripts.adapter_ab import align, summarize
 from scripts.replay_job import compact, replay
 from scripts.train_lora import brief
@@ -221,3 +226,23 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(replay(JOB, record)["patch_sha256"], digest)
         with self.assertRaises(ValueError):
             replay(replace(JOB, integration=JOB.integration + "\n"), record)
+
+
+class FormatterTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ruff"), "requires a local Ruff binary")
+    def test_ruff_restricted_to_modified_lines(self):
+        src = "x=2\ny=0\n"
+        tool = Path(shutil.which("ruff"))
+        self.assertEqual(format_changes(src, "x=2\ny=1\n", tool), "x=2\ny = 1\n")
+
+    def test_formatting_must_not_change_syntax_or_other_lines(self):
+        for text in ("x=2\ny = 9\n", "x = 2\ny = 1\n"):
+            with (
+                patch("repairloop.formatting._format", return_value=text),
+                self.assertRaises(ValueError),
+            ):
+                format_changes("x=2\ny=0\n", "x=2\ny=1\n", Path("/trusted/ruff"))
+
+    def test_untrusted_runtime_root_rejected(self):
+        with self.assertRaises((ValueError, OSError)):
+            command(Path("/tmp/job"), python_root=Path("/"))

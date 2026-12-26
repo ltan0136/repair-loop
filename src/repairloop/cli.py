@@ -26,7 +26,7 @@ def run(args):
     chat = LocalChat(args.model, args.port, args.seed, args.max_tokens, args.timeout)
     args.out.mkdir(parents=True, exist_ok=False, mode=0o700)
     if args.staged:
-        trace = run_job(case, chat, policy=args.policy, budget=args.budget)
+        trace = run_job(case, chat, policy=args.policy, budget=args.budget, ruff=args.ruff)
         calls = sum(len(stage["calls"]) for stage in trace["stages"])
     else:
         audit = args.audit.read_text(encoding="utf-8") if args.audit else None
@@ -84,6 +84,11 @@ def main(argv=None):
         "job", help="Localize public failures and verify a multi-stage file repair"
     )
     staged.set_defaults(handler=run, staged=True)
+    staged.add_argument(
+        "--ruff",
+        type=Path,
+        help="Trusted Ruff executable for isolated formatting before final checks",
+    )
     for command in (live, staged):
         command.add_argument("case", type=Path)
         command.add_argument("--out", type=Path, required=True)

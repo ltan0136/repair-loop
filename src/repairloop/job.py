@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .adaptive import apply_edit
+from .formatting import format_changes
 from .loop import repair
 from .problem import Problem
 from .sandbox import run_check
@@ -90,7 +91,9 @@ def accepted_source(problem, trace):
     return source
 
 
-def run_job(job: Job, chat, *, policy="grounded", budget=2, run=run_check):
+def run_job(
+    job: Job, chat, *, policy="grounded", budget=2, run=run_check, ruff: Path | None = None
+):
     if (
         not 1 <= len(job.stages) <= 8
         or job.target not in job.files
@@ -140,6 +143,15 @@ def run_job(job: Job, chat, *, policy="grounded", budget=2, run=run_check):
             checks.append((case.files, suite, trace[label]["count"]))
 
     # Final verification is terminal. No failure from this point returns to the agent.
+    if ruff is not None:
+        raw = files[job.target]
+        formatted = format_changes(job.files[job.target], raw, ruff)
+        result["format"] = {
+            "tool": "ruff",
+            "input_sha256": hashlib.sha256(raw.encode()).hexdigest(),
+            "output_sha256": hashlib.sha256(formatted.encode()).hexdigest(),
+        }
+        files = {**files, job.target: formatted}
     for prior, suite, count in checks:
         base_check = run(prior, suite)
         verdict = run(files, suite)

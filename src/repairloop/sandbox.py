@@ -36,7 +36,7 @@ class Check:
         return {"status": self.status, "count": len(self.tests)}
 
 
-def command(root: Path) -> list[str]:
+def isolated_command(root: Path, bindings: list[str]) -> list[str]:
     cmd = [
         "/usr/bin/unshare",
         "-r",
@@ -53,41 +53,66 @@ def command(root: Path) -> list[str]:
     for path in ("/usr", "/lib", "/lib64"):
         if Path(path).is_dir():
             cmd.extend(["--ro-bind", path, path])
-    return cmd + [
-        "--symlink",
-        "usr/bin",
-        "/bin",
-        "--proc",
-        "/proc",
-        "--dev",
-        "/dev",
-        "--tmpfs",
-        "/tmp",
-        "--ro-bind",
-        str(root / "src"),
-        "/src",
-        "--ro-bind",
-        str(root / "check.py"),
-        "/check.py",
-        "--chdir",
-        "/src",
-        "--setenv",
-        "PATH",
-        "/usr/bin",
-        "--setenv",
-        "HOME",
-        "/tmp",
-        "--setenv",
-        "LANG",
-        "C.UTF-8",
-        "/usr/bin/prlimit",
-        "--cpu=10",
-        "--as=1073741824",
-        "--nofile=128",
-        "--fsize=1048576",
-        "--nproc=64",
-        "--",
-        "/usr/bin/python3",
+    return (
+        cmd
+        + bindings
+        + [
+            "--symlink",
+            "usr/bin",
+            "/bin",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind",
+            str(root / "src"),
+            "/src",
+            "--ro-bind",
+            str(root / "check.py"),
+            "/check.py",
+            "--chdir",
+            "/src",
+            "--setenv",
+            "PATH",
+            "/usr/bin",
+            "--setenv",
+            "HOME",
+            "/tmp",
+            "--setenv",
+            "LANG",
+            "C.UTF-8",
+            "/usr/bin/prlimit",
+            "--cpu=10",
+            "--as=1073741824",
+            "--nofile=128",
+            "--fsize=1048576",
+            "--nproc=64",
+            "--",
+        ]
+    )
+
+
+def command(root: Path, *, python_root: Path | None = None) -> list[str]:
+    bindings = []
+    interpreter = "/usr/bin/python3"
+    if python_root is not None:
+        # Only an operator-selected standalone installation may be mounted here.
+        runtime = python_root.resolve(strict=True)
+        executable = (runtime / "bin/python3").resolve(strict=True)
+        if (
+            not executable.is_relative_to(runtime)
+            or not executable.is_file()
+            or not (runtime / "lib").is_dir()
+            or runtime == Path("/")
+        ):
+            raise ValueError("Expected an isolated standalone Python installation")
+        bindings.extend(["--ro-bind", str(runtime), "/runtime"])
+        interpreter = "/runtime/bin/python3"
+    return isolated_command(root, bindings) + [
+        interpreter,
+        *(["-u"] if python_root is not None else []),
         "-I",
         "-S",
         "-B",
@@ -96,7 +121,9 @@ def command(root: Path) -> list[str]:
     ]
 
 
-def run_check(files: dict[str, str], checks: str, *, timeout: float = 15) -> Check:
+def run_check(
+    files: dict[str, str], checks: str, *, timeout: float = 15, python_root: Path | None = None
+) -> Check:
     with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryFile() as log:
         root = Path(tmp)
         for name, source in files.items():
@@ -107,7 +134,7 @@ def run_check(files: dict[str, str], checks: str, *, timeout: float = 15) -> Che
             path.write_text(source, encoding="utf-8")
         (root / "check.py").write_text(checks, encoding="utf-8")
         with subprocess.Popen(
-            command(root),
+            command(root, python_root=python_root),
             env={"PATH": "/usr/bin"},
             stdin=subprocess.DEVNULL,
             stdout=log,

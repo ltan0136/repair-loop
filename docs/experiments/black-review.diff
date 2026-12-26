@@ -1,0 +1,20 @@
+--- a/black.py
++++ b/black.py
+@@ -607,7 +607,7 @@
+     """
+     srcbuf = io.BytesIO(src)
+     encoding, lines = tokenize.detect_encoding(srcbuf.readline)
+-    newline = "\r\n" if b"\r\n" == lines[0][-2:] else "\n"
++    newline = "\r\n" if lines and b"\r\n" == lines[0][-2:] else "\n"
+     srcbuf.seek(0)
+     with io.TextIOWrapper(srcbuf, encoding) as tiow:
+         return tiow.read(), encoding, newline
+@@ -623,7 +623,7 @@
+ def lib2to3_parse(src_txt: str) -> Node:
+     """Given a string with source, return the lib2to3 Node."""
+     grammar = pygram.python_grammar_no_print_statement
+-    if src_txt[-1] != "\n":
++    if src_txt and src_txt[-1] != "\n":
+         src_txt += "\n"
+     for grammar in GRAMMARS:
+         drv = driver.Driver(grammar, pytree.convert)
