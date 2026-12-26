@@ -1,0 +1,58 @@
+{
+  "1309": {
+    "url": "https://github.com/more-itertools/more-itertools/pull/1309",
+    "title": "fix: honour a falsey validator in bucket (#1308)",
+    "base": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+    "head": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+    "merged": "2026-10-07T15:04:42Z",
+    "commit": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+    "suite": "BucketTests",
+    "start": 1181,
+    "end": 1193,
+    "issue": "The bucket constructor ignores callable validators if bool(validator) is false. Respect a callable even in this case. Omitting validator should keep accepting all keys.",
+    "split": "train",
+    "sha256": "c42950f7790fc97ad42f83d0f261ad6e66948c0f448cde12f41656a5b4e0256c"
+  },
+  "1311": {
+    "url": "https://github.com/more-itertools/more-itertools/pull/1311",
+    "title": "fix: honour a falsey key in all_unique",
+    "base": "0fcdde9cce8bfdc3ba5e84711a990a32b74564a4",
+    "head": "c5a8876c9de994e1feaeaf3c221a1921d9c7eef5",
+    "merged": "2026-11-17T22:49:39Z",
+    "commit": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+    "suite": "AllUniqueTests",
+    "start": 4274,
+    "end": 4306,
+    "issue": "all_unique accepts an optional key. A callable whose truth value is false is ignored. Ensure keys are respected, while keeping the no-key behaviour.",
+    "split": "train",
+    "sha256": "e573e7c2494f5c62fe7eccfd0d840ac7f267febf9ef37e80395a3da020ba462b"
+  },
+  "1338": {
+    "url": "https://github.com/more-itertools/more-itertools/pull/1338",
+    "title": "Fix replace() leaking a padding value for an empty iterable (#1336)",
+    "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+    "head": "af341af7fd98bd77246930eed7260ee64f83201e",
+    "merged": "2026-12-10T21:51:33Z",
+    "commit": "745d91d9c7f01080a4aa572797846fbdd3aad25c",
+    "suite": "ReplaceTests",
+    "start": 3446,
+    "end": 3511,
+    "issue": "On an empty input replace() can yield a padding value for window_size > 1. Return no values and avoid calling the predicate in that case. Preserve lazy iteration for nonempty inputs.",
+    "split": "dev",
+    "sha256": "169458c629e233a182d8c3ce0002996becd84d9e42d294c786c05be8c715e3d1"
+  },
+  "1342": {
+    "url": "https://github.com/more-itertools/more-itertools/pull/1342",
+    "title": "fix: validate the chunk size in chunked_even",
+    "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+    "head": "fbd55137fe47b44f55190c3714c75f1b21bf834d",
+    "merged": "2026-10-30T14:50:28Z",
+    "commit": "08dca284ba5446a026afdc34067b658f9da989eb",
+    "suite": "ChunkedEvenTests",
+    "start": 4617,
+    "end": 4664,
+    "issue": "Make chunked_even handle chunk size zero by returning an empty iterator. A negative size must raise ValueError with the message \"n must be at least 0\". Do not consume the input in either case.",
+    "split": "dev",
+    "sha256": "169458c629e233a182d8c3ce0002996becd84d9e42d294c786c05be8c715e3d1"
+  }
+}

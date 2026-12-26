@@ -1,0 +1,10 @@
+{
+  "1309": {
+    "old": "validator or (lambda x: True)",
+    "new": "(lambda x: True) if validator is None else validator"
+  },
+  "1311": {
+    "old": "map(key, iterable) if key else iterable",
+    "new": "iterable if key is None else map(key, iterable)"
+  }
+}
