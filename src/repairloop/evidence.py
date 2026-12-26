@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-POLICIES = ("default", "recover")
+POLICIES = ("default", "recover", "adaptive", "contextual")
 
 
 def read_traces(root: Path) -> list[dict]:
@@ -28,6 +28,11 @@ def usage(traces, key):
 def compare(traces: list[dict]) -> dict:
     if not traces:
         raise ValueError("No trials")
+    challengers = {t["policy"] for t in traces} - {"default"}
+    if len(challengers) != 1 or not challengers <= set(POLICIES):
+        raise ValueError("Compare one challenger against default at a time")
+    challenger = challengers.pop()
+    pair_keys = ("default", challenger)
     groups = defaultdict(dict)
     for t in traces:
         if t["status"] not in ("accepted", "rejected", "exhausted"):
@@ -38,12 +43,14 @@ def compare(traces: list[dict]) -> dict:
         group[t["policy"]] = t
     wins, losses = [], []
     for name, pair in groups.items():
-        if set(pair) != set(POLICIES):
+        if set(pair) != set(pair_keys):
             raise ValueError(f"Missing trial for {name}")
-        a, b = pair["default"], pair["recover"]
+        a, b = pair["default"], pair[challenger]
         for key in ("case_sha256", "model", "seed", "budget", "split"):
             if a[key] != b[key]:
                 raise ValueError(f"{name}: mismatched {key}")
+        if a.get("audit_sha256") != b.get("audit_sha256"):
+            raise ValueError(f"{name}: mismatched audit suites")
         if (
             not a["calls"]
             or not b["calls"]
@@ -54,8 +61,8 @@ def compare(traces: list[dict]) -> dict:
             wins.append(name)
         elif a["status"] == "accepted" and b["status"] != "accepted":
             losses.append(name)
-    report = {"pairs": len(groups), "recover_only": wins, "default_only": losses}
-    for policy in POLICIES:
+    report = {"pairs": len(groups), f"{challenger}_only": wins, "default_only": losses}
+    for policy in pair_keys:
         runs = [pair[policy] for pair in groups.values()]
         report[policy] = {
             "accepted": sum(t["status"] == "accepted" for t in runs),
@@ -86,6 +93,13 @@ def examples(traces: list[dict]) -> list[dict]:
             or len(t["calls"]) != len(t["attempts"])
         ):
             raise ValueError(f"Inconsistent acceptance record for {t['id']}")
+        if "audit_sha256" in t and (
+            t.get("audit_base", {}).get("status") != "fail"
+            or t.get("audit_candidate", {}).get("status") != "pass"
+            or not t["audit_base"]["count"]
+            or t["audit_base"]["count"] != t["audit_candidate"]["count"]
+        ):
+            raise ValueError(f"Incomplete additional audit for {t['id']}")
         name = t["id"]
         if name in selected:
             previous = selected[name]

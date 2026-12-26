@@ -1,4 +1,4 @@
-"""One greedy attempt per development issue with and without a local LoRA adapter."""
+"""Matched greedy repair with a local LoRA adapter disabled and enabled."""
 
 import argparse
 import json
@@ -6,6 +6,7 @@ import os
 from contextlib import nullcontext
 from pathlib import Path
 
+from repairloop.evidence import POLICIES
 from repairloop.problem import Problem
 
 
@@ -22,12 +23,26 @@ def main():
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--adapter", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--budget", type=int, default=1, choices=range(1, 11))
+    parser.add_argument("--policy", choices=POLICIES, default="default")
+    parser.add_argument("--audit-dir", type=Path)
+    parser.add_argument(
+        "--all-disjoint",
+        action="store_true",
+        help="Score every supplied case, failing on any adapter training ID overlap",
+    )
     args = parser.parse_args()
     trained = set(json.loads((args.adapter / "metrics.json").read_bytes())["task_ids"])
-    tasks = [Problem.load(folder.parent) for folder in sorted(args.cases.glob("*/task.json"))]
-    dev = [task for task in tasks if task.split == "dev"]
-    if not dev or any(task.id in trained for task in dev):
-        parser.error("Need development cases disjoint from adapter training IDs")
+    cases = [
+        (p.parent.name, Problem.load(p.parent)) for p in sorted(args.cases.glob("*/task.json"))
+    ]
+    dev = [(name, task) for name, task in cases if args.all_disjoint or task.split == "dev"]
+    if (
+        not dev
+        or len({task.id for _, task in dev}) != len(dev)
+        or any(task.id in trained for _, task in dev)
+    ):
+        parser.error("Need distinct evaluation cases disjoint from adapter training IDs")
 
     torch.manual_seed(421)
     torch.set_num_threads(6)
@@ -66,12 +81,18 @@ def main():
         }
 
     report = {"training_ids": sorted(trained), "max_new_tokens": 192, "tasks": {}}
-    for task in dev:
+    detailed = args.budget > 1 or args.policy != "default" or args.audit_dir is not None
+    if detailed:
+        report.update(budget=args.budget, policy=args.policy, seed=421, grammar=False)
+    for name, task in dev:
+        audit = (
+            (args.audit_dir / f"{name}.py").read_text(encoding="utf-8") if args.audit_dir else None
+        )
         pair = {}
         prompts = []
         for label in ("base", "adapter"):
             with model.disable_adapter() if label == "base" else nullcontext():
-                trace = repair(task, chat, policy="default", budget=1)
+                trace = repair(task, chat, policy=args.policy, budget=args.budget, audit=audit)
             if trace["status"] not in ("accepted", "rejected", "exhausted"):
                 raise RuntimeError(f"{task.id} could not be scored: {trace['status']}")
             call = trace["calls"][0]
@@ -81,6 +102,14 @@ def main():
                 "edit": trace["attempts"][0]["status"],
                 "output_tokens": call["output_tokens"],
             }
+            if detailed:
+                pair[label] = {
+                    "outcome": trace["status"],
+                    "edits": [a["status"] for a in trace["attempts"]],
+                    "output_tokens": sum(c["output_tokens"] for c in trace["calls"]),
+                    "case_sha256": task.fingerprint,
+                    "audit_sha256": trace.get("audit_sha256"),
+                }
             print(task.id, label, pair[label], flush=True)
         if prompts[0] != prompts[1]:
             raise ValueError(f"{task.id}: unequal inputs")

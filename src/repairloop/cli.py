@@ -20,7 +20,8 @@ def run(args):
         raise ValueError("Choose an output folder outside the case")
     args.out.mkdir(parents=True, exist_ok=False, mode=0o700)
     chat = LocalChat(args.model, args.port, args.seed)
-    trace = repair(case, chat, policy=args.policy, budget=args.budget)
+    audit = args.audit.read_text(encoding="utf-8") if args.audit else None
+    trace = repair(case, chat, policy=args.policy, budget=args.budget, audit=audit)
     patch = trace.pop("patch", None)
     (args.out / "trace.json").write_text(json.dumps(trace, indent=2) + "\n", encoding="utf-8")
     if patch is not None:
@@ -64,13 +65,18 @@ def main(argv=None):
     live = commands.add_parser("run", help="Repair a case using a local JSON-schema chat server")
     live.add_argument("case", type=Path)
     live.add_argument("--out", type=Path, required=True)
-    live.add_argument("--policy", choices=["default", "recover"], default="recover")
+    live.add_argument(
+        "--policy", choices=["default", "recover", "adaptive", "contextual"], default="recover"
+    )
     live.add_argument("--budget", type=int, choices=range(1, 11), default=3)
+    live.add_argument(
+        "--audit", type=Path, help="Additional independent Checks suite required for acceptance"
+    )
     live.add_argument("--model", required=True)
     live.add_argument("--port", type=int, default=8080)
     live.add_argument("--seed", type=int, default=421)
     live.set_defaults(handler=run)
-    paired = commands.add_parser("compare", help="Summarize matched default and recover runs")
+    paired = commands.add_parser("compare", help="Summarize a matched default and challenger run")
     paired.add_argument("root", type=Path)
     paired.set_defaults(handler=report)
     dataset = commands.add_parser("export", help="Export accepted training records as JSONL")

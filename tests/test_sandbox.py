@@ -132,3 +132,40 @@ class Checks(unittest.TestCase):
     def test_overfit_reproducing_case(self):
         trace = self.run_case(iter(["4"]), "rejected")
         self.assertEqual(len(trace["calls"]), 1)
+
+    def test_extra_audit_stops_patch_and_never_reaches_the_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            case = Path(tmp) / "task"
+            out = Path(tmp) / "result"
+            audit = Path(tmp) / "extra.py"
+            fixture(case)
+            audit.write_text(
+                PRIVATE.replace("test_private_edge", "test_audit")
+                .replace("-3", "5")
+                .replace("-6", "10")
+            )
+            edit = {"old": "return x", "new": "return 4 if x == 2 else -6"}
+            reply = {"choices": [{"message": {"content": json.dumps(edit)}}]}
+            with patch("repairloop.cli.LocalChat.__call__", return_value=reply) as request:
+                result = main(
+                    [
+                        "run",
+                        str(case),
+                        "--out",
+                        str(out),
+                        "--audit",
+                        str(audit),
+                        "--policy",
+                        "contextual",
+                        "--model",
+                        "replay",
+                    ]
+                )
+            request.assert_called_once()
+            self.assertEqual(result, 1)
+            self.assertFalse((out / "accepted.patch").exists())
+            trace = json.loads((out / "trace.json").read_bytes())
+            self.assertEqual(trace["accept_candidate"]["status"], "pass")
+            self.assertEqual(trace["audit_candidate"]["status"], "fail")
+            self.assertEqual(trace["status"], "rejected")
+            self.assertNotIn("test_audit", json.dumps(trace))

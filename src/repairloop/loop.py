@@ -6,6 +6,7 @@ import time
 from minisweagent.agents.default import DefaultAgent
 from minisweagent.exceptions import Submitted
 
+from .adaptive import AdaptiveAgent, ContextualAgent, apply_edit
 from .client import EditModel, InferenceError
 from .problem import Problem
 from .sandbox import Check, run_check
@@ -49,15 +50,20 @@ class RecoveryAgent(DefaultAgent):
 
 def finish(status: str):
     raise Submitted(
-        {"role": "exit", "content": "", "extra": {"exit_status": status, "submission": ""}}
+        {
+            "role": "exit",
+            "content": "",
+            "extra": {"exit_status": status, "submission": ""},
+        }
     )
 
 
 class PublicEnvironment:
-    def __init__(self, problem: Problem, baseline: Check, recover: bool, run):
+    def __init__(self, problem: Problem, baseline: Check, policy: str, run):
         self.problem = problem
         self.baseline = baseline
-        self.recover = recover
+        self.policy = policy
+        self.entry = False
         self.run = run
         self.candidate: str | None = None
         self.seen: set[str] = set()
@@ -67,7 +73,12 @@ class PublicEnvironment:
         entry = {}
         self.attempts.append(entry)
         try:
-            source = self.problem.apply(action["raw"])
+            if self.policy in ("adaptive", "contextual"):
+                source, entry["operation"] = apply_edit(
+                    self.problem, action["raw"], allow_entry=self.entry
+                )
+            else:
+                source = self.problem.apply(action["raw"])
         except (ValueError, RecursionError) as exc:
             entry["status"] = "invalid"
             return {
@@ -75,7 +86,7 @@ class PublicEnvironment:
             }
         digest = hashlib.sha256(source.encode()).hexdigest()
         entry["sha256"] = digest
-        if self.recover and digest in self.seen:
+        if self.policy != "default" and digest in self.seen:
             entry["status"] = "duplicate"
             return {"output": "Already tried this change. It failed. Use a different edit."}
         self.seen.add(digest)
@@ -98,9 +109,13 @@ class PublicEnvironment:
         return {}
 
 
-def repair(problem: Problem, chat, *, policy="recover", budget=3, run=run_check) -> dict:
-    if policy not in ("default", "recover") or not 1 <= budget <= 10:
-        raise ValueError("Expected default or recover and a budget of 1 to 10 calls")
+def repair(
+    problem: Problem, chat, *, policy="recover", budget=3, run=run_check, audit: str | None = None
+) -> dict:
+    if policy not in ("default", "recover", "adaptive", "contextual") or not 1 <= budget <= 10:
+        raise ValueError(
+            "Expected default, recover, adaptive or contextual and a budget of 1 to 10 calls"
+        )
     start = time.monotonic()
     model = EditModel(chat)
     trace = {
@@ -117,6 +132,9 @@ def repair(problem: Problem, chat, *, policy="recover", budget=3, run=run_check)
         "attempts": [],
     }
 
+    if audit is not None:
+        trace["audit_sha256"] = hashlib.sha256(audit.encode()).hexdigest()
+
     def done(status):
         trace["status"] = status
         trace["seconds"] = round(time.monotonic() - start, 3)
@@ -129,9 +147,14 @@ def repair(problem: Problem, chat, *, policy="recover", budget=3, run=run_check)
             trace["diagnostic"] = public.detail
         return done("not_reproduced" if public.status == "pass" else "public_unavailable")
 
-    env = PublicEnvironment(problem, public, policy == "recover", run)
+    env = PublicEnvironment(problem, public, policy, run)
     trace["attempts"] = env.attempts
-    agent_type = RecoveryAgent if policy == "recover" else DefaultAgent
+    agent_type = {
+        "recover": RecoveryAgent,
+        "default": DefaultAgent,
+        "adaptive": AdaptiveAgent,
+        "contextual": ContextualAgent,
+    }[policy]
     agent = agent_type(
         model,
         env,
@@ -152,16 +175,19 @@ def repair(problem: Problem, chat, *, policy="recover", budget=3, run=run_check)
         )
 
     # No route back to agent.run from here. Only aggregate verdicts enter the trace.
-    original = run(problem.files, problem.accept)
-    trace["accept_base"] = original.summary()
-    if original.status != "fail":
-        return done("acceptance_invalid")
     selected = {**problem.files, problem.target: env.candidate}
-    verdict = run(selected, problem.accept)
-    trace["accept_candidate"] = verdict.summary()
-    if verdict.status not in ("pass", "fail") or original.tests != verdict.tests:
-        return done("acceptance_invalid")
-    if verdict.status == "fail":
-        return done("rejected")
+    for label, suite in (("accept", problem.accept), ("audit", audit)):
+        if suite is None:
+            continue
+        original = run(problem.files, suite)
+        trace[f"{label}_base"] = original.summary()
+        if original.status != "fail":
+            return done("acceptance_invalid")
+        verdict = run(selected, suite)
+        trace[f"{label}_candidate"] = verdict.summary()
+        if verdict.status not in ("pass", "fail") or original.tests != verdict.tests:
+            return done("acceptance_invalid")
+        if verdict.status == "fail":
+            return done("rejected")
     trace["patch"] = problem.patch(env.candidate)
     return done("accepted")

@@ -12,13 +12,22 @@ SCHEMA = {
 }
 
 
+ENTRY_SCHEMA = {
+    **SCHEMA,
+    "properties": {
+        "old": {"type": "string", "enum": ["<entry>"]},
+        "new": {"type": "string"},
+    },
+}
+
+
 @dataclass(frozen=True)
 class LocalChat:
     model: str
     port: int = 8080
     seed: int = 421
 
-    def __call__(self, messages: list[dict]) -> dict:
+    def __call__(self, messages: list[dict], *, entry: bool = False) -> dict:
         body = json.dumps(
             {
                 "model": self.model,
@@ -31,7 +40,7 @@ class LocalChat:
                     "json_schema": {
                         "name": "repair",
                         "strict": True,
-                        "schema": SCHEMA,
+                        "schema": ENTRY_SCHEMA if entry else SCHEMA,
                     },
                 },
             }
@@ -39,7 +48,10 @@ class LocalChat:
         client = http.client.HTTPConnection("127.0.0.1", self.port, timeout=120)
         try:
             client.request(
-                "POST", "/v1/chat/completions", body, {"Content-Type": "application/json"}
+                "POST",
+                "/v1/chat/completions",
+                body,
+                {"Content-Type": "application/json"},
             )
             response = client.getresponse()
             if response.status != 200:
@@ -61,7 +73,11 @@ class EditModel:
     def query(self, messages, **kwargs):
         prompt = [{"role": m["role"], "content": m["content"]} for m in messages]
         try:
-            answer = self.chat(prompt)
+            entry = messages[0].get("extra", {}).get("entry", False)
+            if entry and isinstance(self.chat, LocalChat):
+                answer = self.chat(prompt, entry=True)
+            else:
+                answer = self.chat(prompt)
             raw = answer["choices"][0]["message"]["content"]
             usage = answer.get("usage") or {}
             if not isinstance(raw, str) or len(raw) > 32768 or not isinstance(usage, dict):

@@ -7,6 +7,7 @@ from test_loop import FAIL, TASK
 from repairloop.client import LocalChat
 from repairloop.evidence import compare
 from repairloop.loop import repair
+from scripts.quix_training import reference_edit, stable_feedback
 from scripts.train_lora import encode
 
 
@@ -47,6 +48,21 @@ class Template:
 
 
 class TrainingTests(unittest.TestCase):
+    def test_generator_addresses_do_not_change_training_prompts(self):
+        msg = "Expected 0xff, got <generator object f at 0x{}>"
+        self.assertEqual(
+            stable_feedback(msg.format("abcd")), stable_feedback(msg.format("12[9 chars]de"))
+        )
+        self.assertIn("0xff", stable_feedback(msg.format("abc")))
+
+    def test_reference_requires_one_changed_line_and_reconstructs_it(self):
+        source = "if x:\n    y = 0\nelse:\n    y = 0\n"
+        target = source.replace("0", "1", 1)
+        edit = json.loads(reference_edit(source, target))
+        self.assertEqual(source.replace(edit["old"], edit["new"]), target)
+        with self.assertRaises(ValueError):
+            reference_edit(source, source.replace("0", "1"))
+
     def test_only_completion_tokens_have_labels(self):
         record = {
             "split": "train",

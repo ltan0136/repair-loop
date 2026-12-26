@@ -16,15 +16,22 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--budget", type=int, choices=range(1, 11), default=3)
+    parser.add_argument(
+        "--challenger", choices=("recover", "adaptive", "contextual"), default="recover"
+    )
+    parser.add_argument(
+        "--audit-dir", type=Path, help="Directory with <case directory>.py audit files"
+    )
     args = parser.parse_args()
     cases = sorted(p.parent for p in args.cases.glob("*/task.json"))
     if not cases:
         parser.error("No cases found")
     args.out.mkdir(parents=True, exist_ok=False, mode=0o700)
     for index, task in enumerate(cases):
-        order = ("recover", "default") if index % 2 else ("default", "recover")
+        order = (args.challenger, "default") if index % 2 else ("default", args.challenger)
         for policy in order:
             out = args.out / task.name / policy
+            audit = ["--audit", str(args.audit_dir / f"{task.name}.py")] if args.audit_dir else []
             result = subprocess.run(
                 [
                     sys.executable,
@@ -42,6 +49,7 @@ def main():
                     str(args.port),
                     "--budget",
                     str(args.budget),
+                    *audit,
                 ],
                 check=False,
             )
