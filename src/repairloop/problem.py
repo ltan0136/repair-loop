@@ -1,5 +1,6 @@
 """Snapshot a case once. Proposed edits always refer to this immutable base."""
 
+import ast
 import difflib
 import hashlib
 import json
@@ -70,6 +71,35 @@ class Problem:
             f"Bug report: {self.issue}\n"
             "Find the smallest expression that causes this bug and replace it."
         )
+
+    def suggested_lines(self) -> list[str]:
+        """Find unique statements in the original scope, preferring issue vocabulary."""
+        source = self.files[self.target]
+        try:
+            tree = ast.parse(source)
+        except (SyntaxError, ValueError, RecursionError):
+            return []
+        lines = source.splitlines()
+        excerpt = self.excerpt
+        words = set(re.findall(r"\w+", self.issue.lower()))
+        candidates = {}
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.stmt) or not self.start <= node.lineno <= self.end:
+                continue
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                continue
+            if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+                continue
+            line = lines[node.lineno - 1].strip()
+            if line and excerpt.count(line) == 1:
+                overlap = len(words.intersection(re.findall(r"\w+", line.lower())))
+                candidates[node.lineno] = (overlap, line)
+        if not candidates:
+            return []
+        # The first executable statement is also a useful insertion point for guards.
+        first = min(candidates)
+        ranked = sorted(candidates, key=lambda n: (-candidates[n][0], n))
+        return [candidates[n][1] for n in [first] + [n for n in ranked if n != first][:4]]
 
     def apply(self, raw: str) -> str:
         data = json.loads(raw)

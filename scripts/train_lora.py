@@ -39,12 +39,15 @@ def main():
         raise ValueError("Provide a nonempty file with distinct task IDs")
     samples = [encode(row, tokenizer) for row in rows]
     args.out.mkdir(parents=True, exist_ok=False, mode=0o700)
-    base = AutoModelForCausalLM.from_pretrained(
-        args.base,
-        local_files_only=True,
-        use_safetensors=True,
-        dtype=torch.bfloat16,
-    )
+
+    def load_base():
+        return AutoModelForCausalLM.from_pretrained(
+            args.base,
+            local_files_only=True,
+            use_safetensors=True,
+            dtype=torch.bfloat16,
+        )
+
     config = LoraConfig(
         r=8,
         lora_alpha=16,
@@ -52,7 +55,7 @@ def main():
         lora_dropout=0.0,
         task_type="CAUSAL_LM",
     )
-    model = get_peft_model(base, config)
+    model = get_peft_model(load_base(), config)
     params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=2e-4)
 
@@ -69,6 +72,7 @@ def main():
         return [round(loss(sample).item(), 6) for sample in samples]
 
     before = score()
+    print(f"Scored {len(samples)} training examples before fitting", flush=True)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.train()
     for _ in range(args.epochs):
@@ -77,15 +81,19 @@ def main():
             loss(sample).backward()
             torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
             optimizer.step()
+        print("Completed an epoch", flush=True)
     after = score()
     model.save_pretrained(args.out, safe_serialization=True, save_embedding_layers=False)
-    model = PeftModel.from_pretrained(model.unload(), args.out, local_files_only=True)
+    # A fresh base prevents in-memory adapter state from masking a reload failure.
+    trainable = sum(p.numel() for p in params)
+    del optimizer, params, model
+    model = PeftModel.from_pretrained(load_base(), args.out, local_files_only=True)
     reloaded = score()
     if after != reloaded or after == before:
         raise RuntimeError("Expected a changed adapter and matching losses after reload")
     result = {
         "task_ids": [r["id"] for r in rows],
-        "trainable_parameters": sum(p.numel() for p in params),
+        "trainable_parameters": trainable,
         "steps": len(rows) * args.epochs,
         "completion_tokens": [n for _, n in samples],
         "train_loss_before": before,

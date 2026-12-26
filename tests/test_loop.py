@@ -55,6 +55,28 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(len(trace["calls"][-1]["messages"]), 2)
         self.assertEqual(TASK.files["module.py"], "def twice(x):\n    return x\n")
 
+    def test_retry_focuses_on_original_statements(self):
+        result = simulate([edit("5"), edit("2*x")], [FAIL, FAIL, PASS, PRIVATE, GOOD])
+        retry = result["calls"][1]["messages"][-1]["content"]
+        self.assertIn("Candidate statements from the original source:\nreturn x", retry)
+        self.assertNotIn("return 5", retry)
+
+    def test_suggestions_are_unique_and_in_scope(self):
+        task = replace(
+            TASK,
+            start=2,
+            end=7,
+            issue="Inspect delta",
+            files={
+                "module.py": "def f(x):\n    'doc'\n    a = 1\n    a = 1\n    b = 2\n    delta = x\n    c = 3\n    return x\n"
+            },
+        )
+        self.assertEqual(task.suggested_lines(), ["b = 2", "delta = x", "c = 3"])
+
+    def test_syntax_error_yields_no_suggestions(self):
+        problem = replace(TASK, files={"module.py": "def invalid(:\npass\n"})
+        self.assertEqual(problem.suggested_lines(), [])
+
     def test_no_retry_after_judgment(self):
         result = simulate([edit("4")], [FAIL, PASS, PRIVATE, PRIVATE])
         self.assertEqual(result["status"], "rejected")

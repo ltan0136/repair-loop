@@ -23,11 +23,25 @@ class RecoveryAgent(DefaultAgent):
         if self.n_calls and self.n_calls < self.config.step_limit:
             first, task = self.messages[:2]
             latest = self.messages[-1]["content"]
-            last_edit = self.messages[-2]["content"]
+            problem = self.env.problem
+            options = "\n".join(problem.suggested_lines())
+            if self.n_calls == 1:
+                advice = (
+                    "Use one exact statement from the list as old. Fix the earliest wrong "
+                    "decision. To add a guard, insert it before the first affected statement "
+                    "and keep that statement in new. Preserve indentation after newlines."
+                )
+            else:
+                advice = (
+                    f"Last rejected edit: {self.messages[-2]['content'][:500]}\n"
+                    "Switch to a different location or a smaller expression. Check optional "
+                    "inputs, boundary cases and the order of operations before editing."
+                )
             prompt = (
-                f"{self.extra_template_vars['task']}\n\nRejected edit:\n{last_edit}\n{latest}\n"
-                "Identify the missed condition. Try a different fix on the ORIGINAL lines. "
-                "Check the normal case as well as the failing boundary."
+                f"Original source:\n{problem.excerpt}\nPublic test:\n{problem.public}\n"
+                f"Latest public feedback:\n{latest[-900:]}\n"
+                f"Candidate statements from the original source:\n{options}\n"
+                f"Required behavior: {problem.issue}\n{advice}"
             )
             self.messages = [first, {**task, "content": prompt}]
         return super().query()
