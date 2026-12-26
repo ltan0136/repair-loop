@@ -1,0 +1,72 @@
+{
+  "training_ids": [
+    "quixbugs-bucketsort",
+    "quixbugs-find_in_sorted",
+    "quixbugs-flatten",
+    "quixbugs-get_factors",
+    "quixbugs-hanoi",
+    "quixbugs-kheapsort",
+    "quixbugs-kth",
+    "quixbugs-lcs_length",
+    "quixbugs-lis",
+    "quixbugs-max_sublist_sum",
+    "quixbugs-mergesort",
+    "quixbugs-next_permutation",
+    "quixbugs-pascal",
+    "quixbugs-possible_change",
+    "quixbugs-sieve",
+    "quixbugs-subsequences",
+    "quixbugs-to_base"
+  ],
+  "max_new_tokens": 192,
+  "tasks": {
+    "more-itertools-1309": {
+      "base": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 111
+      },
+      "adapter": {
+        "outcome": "exhausted",
+        "edit": "fail",
+        "output_tokens": 27
+      }
+    },
+    "more-itertools-1311": {
+      "base": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 192
+      },
+      "adapter": {
+        "outcome": "exhausted",
+        "edit": "fail",
+        "output_tokens": 23
+      }
+    },
+    "more-itertools-1338": {
+      "base": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 192
+      },
+      "adapter": {
+        "outcome": "exhausted",
+        "edit": "fail",
+        "output_tokens": 27
+      }
+    },
+    "more-itertools-1342": {
+      "base": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 192
+      },
+      "adapter": {
+        "outcome": "exhausted",
+        "edit": "invalid",
+        "output_tokens": 21
+      }
+    }
+  }
+}

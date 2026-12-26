@@ -1,0 +1,161 @@
+{
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "seed": 421,
+  "budget": 3,
+  "totals": {
+    "pairs": 4,
+    "contextual_only": [
+      "more-itertools-1309",
+      "more-itertools-1338"
+    ],
+    "default_only": [],
+    "default": {
+      "accepted": 0,
+      "calls": 12,
+      "public_candidates_executed": 12,
+      "input_tokens": 11182,
+      "output_tokens": 488,
+      "elapsed_seconds": 76.825,
+      "audited": 0
+    },
+    "contextual": {
+      "accepted": 2,
+      "calls": 10,
+      "public_candidates_executed": 8,
+      "input_tokens": 6615,
+      "output_tokens": 457,
+      "elapsed_seconds": 93.999,
+      "audited": 2
+    }
+  },
+  "tasks": {
+    "1309": {
+      "case_sha256": "29fc5de6188c6ecb900a138d237811d53db1d8b829c1f8399f32e656f54251bc",
+      "audit_sha256": "f45e24d89fe5c32ccc931a37c2d39b2978cf4d81e7fabf466971af4119e48eac",
+      "same_first_reply": true,
+      "contextual": {
+        "status": "accepted",
+        "attempts": [
+          "fail",
+          "pass"
+        ],
+        "input_tokens": 890,
+        "output_tokens": 79,
+        "accept_candidate": {
+          "status": "pass",
+          "count": 10
+        },
+        "audit_candidate": {
+          "status": "pass",
+          "count": 2
+        },
+        "edit": {
+          "old": "validator or (lambda x: True)",
+          "new": "validator if callable(validator) else (lambda x: True)"
+        },
+        "operation": "literal",
+        "candidate_sha256": "210bfc0d33a0d1075b51d518e20f4f673242d09a97a96d271012f273ad4bc469",
+        "audit": "passed"
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 1704,
+        "output_tokens": 115
+      }
+    },
+    "1311": {
+      "case_sha256": "a4685ee73f0b1e090a7a910f1dfa8c4e3b49022a446f45732fa395160bf3d89d",
+      "audit_sha256": "5628dbf2c97d4014b65ba843f51d9a6e56773f4baa02193b8155563016edd34e",
+      "same_first_reply": true,
+      "contextual": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "duplicate"
+        ],
+        "input_tokens": 1649,
+        "output_tokens": 129
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 2138,
+        "output_tokens": 101
+      }
+    },
+    "1338": {
+      "case_sha256": "e7a6a8dfd15b8998e3ff24edcb27a4daccc449c0e5670132398690d385ab1fcc",
+      "audit_sha256": "b9e0266d2c560562292b065e30fc72ab77a4f77e8b9aba8af38fd7731e0a244a",
+      "same_first_reply": true,
+      "contextual": {
+        "status": "accepted",
+        "attempts": [
+          "fail",
+          "pass"
+        ],
+        "input_tokens": 2119,
+        "output_tokens": 95,
+        "accept_candidate": {
+          "status": "pass",
+          "count": 10
+        },
+        "audit_candidate": {
+          "status": "pass",
+          "count": 4
+        },
+        "edit": {
+          "old": "windows = windowed(it, window_size)",
+          "new": "windows = windowed(it, window_size, fillvalue=_marker)"
+        },
+        "operation": "literal",
+        "candidate_sha256": "f75b646f38aebf7949c20692accdb1fb02239c46cc54d98cbebcd2b81cf0fa9c",
+        "audit": "passed"
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3912,
+        "output_tokens": 157
+      }
+    },
+    "1342": {
+      "case_sha256": "a6183f56f761234cd52ca88d83394ad07e260d855113c058d9a4363e684accaf",
+      "audit_sha256": "abf43d30907cd547a7eaa5e79222a20907a0740d5337ba875cfd819b7e454235",
+      "same_first_reply": true,
+      "contextual": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "duplicate"
+        ],
+        "input_tokens": 1957,
+        "output_tokens": 154
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3428,
+        "output_tokens": 115
+      }
+    }
+  }
+}

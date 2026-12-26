@@ -27,13 +27,15 @@ Line numbers are one-based and inclusive. Use `train`, `dev` or `test`. Verify t
 
 1. Capture all inputs once. The public suite must complete and demonstrate a failure on the original source.
 2. Ask the local model for one exact text replacement. The old text must occur exactly once within the selected range. A malformed edit, unchanged text or repeated proposal consumes one call.
+   With `adaptive` or `contextual`, an explicit entry operation can insert statements before the first executable statement in a single visible function. This preserves its docstring. If a literal multiline edit fails to parse, the adapter can retry parsing with relative indentation restored. No extra model call is made.
 3. Rebuild from the original source for each attempt. Only public failure information can guide the next attempt. Stop searching at the first public pass with the expected test IDs.
 4. Run the independent suite against the original. Require a failure, then test the selected candidate in another clean environment. The same test IDs must complete and pass. Skips, expected failures, early exits without a result and timeouts cannot authorize a patch.
+   If an additional audit file was supplied, repeat the same check with that suite before accepting the candidate. Its hash is part of the pairing checks.
 5. Return a unified diff only after acceptance. The independent result never feeds a retry. A failed candidate can still be reconstructed from its recorded public edit and pinned input.
 
 ### Trust boundary
 
-The host orchestrator reads reviewed task files. It sends requests only to the configured loopback port, follows no redirects and provides no shell tool. The server must be under your control. The independent suite is absent from model messages and public checks. During final verification the candidate and acceptance code necessarily share the test interpreter.
+The host orchestrator reads reviewed task files. The optional `contextual` retry can include a helper signature and a docstring excerpt, up to 240 and 400 characters respectively, from elsewhere in the target module. Review the full module before selecting this policy. The editable range remains unchanged. The orchestrator sends requests only to the configured loopback port, follows no redirects and provides no shell tool. The server must be under your control. The independent suite is absent from model messages and public checks. During final verification the candidate and acceptance code necessarily share the test interpreter.
 
 On Linux the runner requires `unshare` and `bwrap`. It clears the environment, separates network, PID, IPC and mount namespaces, exposes system libraries, source and one check file read-only, and supplies a fresh temporary filesystem. Each check has a 15-second wall deadline and per-process CPU, address space, file size, process and descriptor limits. Missing isolation tools fail closed. The runner does not install packages or run a repository setup script.
 

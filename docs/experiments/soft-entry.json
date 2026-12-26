@@ -1,0 +1,139 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "seed": 421,
+  "budget": 3,
+  "totals": {
+    "pairs": 4,
+    "adaptive_only": [
+      "more-itertools-1311",
+      "more-itertools-1338"
+    ],
+    "default_only": [],
+    "default": {
+      "accepted": 1,
+      "calls": 10,
+      "public_candidates_executed": 7,
+      "input_tokens": 9700,
+      "output_tokens": 499,
+      "elapsed_seconds": 55.176,
+      "audited": 1
+    },
+    "adaptive": {
+      "accepted": 3,
+      "calls": 8,
+      "public_candidates_executed": 6,
+      "input_tokens": 5940,
+      "output_tokens": 437,
+      "elapsed_seconds": 56.074,
+      "audited": 2
+    }
+  },
+  "tasks": {
+    "1309": {
+      "case_sha256": "29fc5de6188c6ecb900a138d237811d53db1d8b829c1f8399f32e656f54251bc",
+      "audit_sha256": "f45e24d89fe5c32ccc931a37c2d39b2978cf4d81e7fabf466971af4119e48eac",
+      "same_first_reply": true,
+      "adaptive": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 423,
+        "output_tokens": 42,
+        "operation": "literal",
+        "candidate_sha256": "10ad9c744f8ac3745dbd99ca63f5972d3845cec903b4bd8033096368f81d6c14",
+        "audit": "passed"
+      },
+      "default": {
+        "status": "accepted",
+        "attempts": [
+          "pass"
+        ],
+        "input_tokens": 423,
+        "output_tokens": 42,
+        "operation": "literal",
+        "candidate_sha256": "10ad9c744f8ac3745dbd99ca63f5972d3845cec903b4bd8033096368f81d6c14",
+        "audit": "passed"
+      }
+    },
+    "1311": {
+      "case_sha256": "a4685ee73f0b1e090a7a910f1dfa8c4e3b49022a446f45732fa395160bf3d89d",
+      "audit_sha256": "5628dbf2c97d4014b65ba843f51d9a6e56773f4baa02193b8155563016edd34e",
+      "same_first_reply": true,
+      "adaptive": {
+        "status": "accepted",
+        "attempts": [
+          "invalid",
+          "pass"
+        ],
+        "input_tokens": 1026,
+        "output_tokens": 100,
+        "operation": "literal",
+        "candidate_sha256": "2c5d60ce5e336cb36bfc4e40f134be8cda71ebadc3a0766d88bd88df4ca58b7b",
+        "audit": "passed"
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "input_tokens": 1962,
+        "output_tokens": 174
+      }
+    },
+    "1338": {
+      "case_sha256": "e7a6a8dfd15b8998e3ff24edcb27a4daccc449c0e5670132398690d385ab1fcc",
+      "audit_sha256": "b9e0266d2c560562292b065e30fc72ab77a4f77e8b9aba8af38fd7731e0a244a",
+      "same_first_reply": true,
+      "adaptive": {
+        "status": "accepted",
+        "attempts": [
+          "fail",
+          "pass"
+        ],
+        "input_tokens": 1948,
+        "output_tokens": 78,
+        "operation": "reindent",
+        "candidate_sha256": "660842b2696fc191e9bfc8f1dd1a471124486c915c095228de0e37acae7697ad",
+        "audit": "rejected"
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3864,
+        "output_tokens": 106
+      }
+    },
+    "1342": {
+      "case_sha256": "a6183f56f761234cd52ca88d83394ad07e260d855113c058d9a4363e684accaf",
+      "audit_sha256": "abf43d30907cd547a7eaa5e79222a20907a0740d5337ba875cfd819b7e454235",
+      "same_first_reply": true,
+      "adaptive": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "duplicate"
+        ],
+        "input_tokens": 2543,
+        "output_tokens": 217
+      },
+      "default": {
+        "status": "exhausted",
+        "attempts": [
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "input_tokens": 3451,
+        "output_tokens": 177
+      }
+    }
+  }
+}

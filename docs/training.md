@@ -1,6 +1,6 @@
 ## Training on verified edits
 
-Keep two sources separate.
+The original pilot used the two sources below. A [separate 17-example QuixBugs run](experiments/README.md#student) starts from the original base weights and evaluates all four more-itertools tasks with and without LoRA.
 
 * `python scripts/bootstrap.py cases --out demonstrations.jsonl` derives two supervised examples from the training PRs. Both must turn a failing public case and an independent suite green. Their teacher field begins with `maintainer:`. These records are excluded from the paired agent comparison.
 * `repair-loop export runs/pairs --out agent-examples.jsonl` selects only accepted training trajectories. If both policies solved a task, it keeps the shortest successful trajectory, breaking ties by the first sorted trace path. Each row has its own provenance, case fingerprint, prompt and one final assistant completion. Do not concatenate duplicate task IDs.

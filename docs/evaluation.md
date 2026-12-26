@@ -1,4 +1,6 @@
-# Does the retry policy earn its cost?
+# Original pilot of guided retries
+
+For the subsequent failure analysis, new policies and additional test suites, see [the follow-up experiments](experiments/README.md).
 
 **The pilot found no extra accepted patch.** Both policies fixed the same bug on the first attempt. No live retry rescued a failed task. The guided policy consumed fewer tokens but ran more candidates and took longer in this run. Keep the comparison and independent verifier. Treat the retry policy as experimental.
 
