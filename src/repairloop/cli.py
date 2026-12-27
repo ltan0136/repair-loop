@@ -57,6 +57,13 @@ def run(args):
     return 0 if patch is not None else 1
 
 
+def release_bundle(args):
+    os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
+    from .release import release
+
+    return release(args)
+
+
 def report(args):
     print(json.dumps(compare(read_traces(args.root)), indent=2))
     return 0
@@ -109,6 +116,13 @@ def main(argv=None):
         "--audit", type=Path, help="Additional independent Checks suite required for acceptance"
     )
     live.set_defaults(handler=run)
+    bundle = commands.add_parser(
+        "release", help="Recheck independent fixes as one reviewable patch"
+    )
+    bundle.add_argument("bundle", type=Path)
+    bundle.add_argument("--submissions", type=Path, required=True)
+    bundle.add_argument("--out", type=Path, required=True)
+    bundle.set_defaults(handler=release_bundle)
     paired = commands.add_parser("compare", help="Summarize a matched default and challenger run")
     paired.add_argument("root", type=Path)
     paired.set_defaults(handler=report)

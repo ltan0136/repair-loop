@@ -21,6 +21,12 @@ A patch for the Black formatter passed all three local checks for reading an emp
 | Verify | Test the candidate against cases the agent never sees. For staged repairs, check the combined patch too. |
 | Review | Inspect the trace and, if accepted, the patch. The maintainer decides whether to merge. |
 
+## Can two teams ship their fixes together?
+
+A catalog team and a promotions team each fix a reproducible regression. Both modules pass their own checks. At checkout the combined calculation still loses a cent. The optional [release workflow](docs/releases.md) reproduces that conflict and verifies the correction on Linux without a model. It also accepts independent `repair-loop run` traces from the same snapshot.
+
+Each owner gets a verdict. A maintainer receives one multi-file patch only after all teams' public and private suites and the release integration suite pass together. Missing submissions stay visible. The command never publishes or merges code.
+
 ## Try the implementation
 
 The code and experiments are in [PR #1](https://github.com/ltan0136/repair-loop/pull/1). To reproduce the documented results, start from the [tested revision](https://github.com/ltan0136/repair-loop/tree/f54253769097828f712b6da0c70b5a5cbd53ecd7) and follow the [setup and usage guide](https://github.com/ltan0136/repair-loop/blob/f54253769097828f712b6da0c70b5a5cbd53ecd7/README.md). You can check the sandbox using recorded edits before loading a model.
